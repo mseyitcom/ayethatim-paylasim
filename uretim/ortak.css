@@ -1,0 +1,37 @@
+@font-face { font-family: "Abay"; src: url("fonts/AmasyaMushaf-Regular.ttf"); font-display: block; }
+@font-face { font-family: "Figtree"; src: url("fonts/figtree-800-latin.woff2"); font-weight: 800; }
+@font-face { font-family: "DM Sans"; src: url("/usr/share/fonts/truetype/google-fonts/ofl/dmsans/DMSans[opsz,wght].ttf"); font-weight: 100 1000; }
+@font-face { font-family: "Lora"; src: url("/usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf"); font-weight: 400 700; }
+@font-face { font-family: "Lora"; src: url("/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf"); font-weight: 400 700; font-style: italic; }
+
+:root {
+  --zemin: #fbf7ec;
+  --yazi: #2b2110;
+  --yazi-ikincil: #6f5103;
+  --soluk: #786c46;
+  --yesil: #1f7a4d;
+  --yesil-koyu: #134d31;
+  --altin: #b58c24;
+  --altin-acik: #d9bf73;
+  --cizgi: #eadfb8;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body {
+  background: var(--zemin);
+  color: var(--yazi);
+  font-family: "DM Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  position: relative;
+}
+/* Kâğıt dokusu: çok hafif gren */
+.gren { position: absolute; inset: 0; pointer-events: none; opacity: .55; mix-blend-mode: multiply; }
+
+/* Logo: Halka + Ayet/Hatim */
+.logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; }
+.logo svg { width: 58px; height: 58px; }
+.logo span { font-family: "Figtree"; font-weight: 800; font-size: 46px; letter-spacing: -0.015em; color: var(--yazi); }
+.logo b { font-weight: inherit; color: var(--yesil); }
+.isaret { fill: var(--altin); }
+.isaret .sen { fill: var(--yesil); }
+.ar { font-family: "Abay"; direction: rtl; font-feature-settings: normal; }
