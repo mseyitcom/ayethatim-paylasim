@@ -2,10 +2,16 @@
 
 Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan görselleri ve onları üreten betikleri tutar. Görseller herkese açıktır, çünkü Buffer onları buradaki adreslerden alır (`raw.githubusercontent.com/mseyitcom/ayethatim-paylasim/main/...`).
 
-## Takvim
-- Her gün **07:00 Günün Duası** (sabit seri) ve **16:00 dönüşümlü içerik** paylaşılır (Europe/Istanbul).
+## Takvim (Europe/Istanbul, 10 Aralık 2026'da kullanıcıyla kararlaştırıldı)
+- **07:00 · Günün Duası** (sabit seri), üç platform.
+- **20:30 · dönüşümlü içerik** Instagram ve Facebook'ta; aynı içerik **X'te 13:00**.
+- **Perşembe 20:30:** haftalık site tanıtımı (ör. "Cuma gecesi bir ayet de siz okuyun"; haftada yalnızca bir kez). X'te 13:00.
+- **Cuma:** dönüşümlü içerik **10:30**'da ve cumaya dair (Cuma suresi, Kur'ân'la cuma); X dahil.
+- **Kandil günleri:** kandil görseli **09:30** (insanlar gündüzden paylaşmaya başlıyor); o gün dönüşümlü içerik yerine geçer.
+- Ramazan için ayrı plan önerilir (kullanıcıya sorulur).
+- Kullanıcı, saatlerin istatistiklere göre ayarlanmasına izin verdi: en az 3–4 haftalık veriyle (`get_aggregated_post_metrics`, `list_posts` + `includeMetrics`) değiştirilir ve değişiklik kullanıcıya bildirilir.
 - **Pazar 23:00 · hazırlık:** Pazartesi–pazar için 14 içerik hazırlanır ve kullanıcıya onaya sunulur. Kullanıcı aynı oturumda "onay" yazınca pazartesi–cuma gönderileri Buffer'da planlanır.
-- **Çarşamba 23:00 · tamamlama:** Onaylanmış planın cumartesi ve pazar gönderileri Buffer'da planlanır. Buffer'ın ücretsiz planı kanal başına en fazla 10 planlı gönderiye izin verdiği için iş ikiye bölünür.
+- **Çarşamba 23:00 · tamamlama:** Onaylanmış planın cumartesi ve pazar gönderileri Buffer'da planlanır. Buffer'ın ücretsiz planı en fazla 10 planlı gönderiye izin verdiği için (kuruluş sınırı `scheduledPosts: 10`; kanal başına mı toplam mı olduğu ilk çarşamba görülecek) iş ikiye bölünür. Sınır aşılırsa Buffer hata verir: o zaman yalnızca sığanlar planlanır, kalanlar plan dosyasında boş kalır ve kullanıcıya bildirilir.
 
 ## Buffer
 - Kuruluş: "My organization" `6b1a6e88afc9fcb8e15c53f2`, saat dilimi Europe/Istanbul.
@@ -43,9 +49,15 @@ Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği 
 
 ## Üretim
 - Betikler `uretim/` klasöründedir: `ortak.py` (logo, gren, PNG'ye çevirme), `gunun_duasi.py` (kemer pencereli Günün Duası; her duaya yeni `SAHNE`), `ayet_gorsel.py` (metafor kartı örneği), `ozel_gun_kandil.py` (kandil görseli). Günlük dosya kalıbı: `gun_2026_12_10.py`.
-- Yazı tipleri ve kaynak metinler özel `mseyitcom/AyetHatim` deposundan alınır ve bu depoya konmaz:
+- Yazı tipleri ve kaynak metinler özel `mseyitcom/AyetHatim` deposundan alınır (oturuma `add_repo` ile okuma erişimiyle eklenir) ve bu depoya konmaz:
   - `data/kaynak/font/AmasyaMushaf-Regular.ttf` ve `public/assets/fonts/figtree-800-latin.woff2` → `uretim/fonts/`
   - Arapça: `data/kaynak/abay-quran-diyanet-ist_v2026.4.txt` (genel ayet no, `diyanet-kuran.json` sayılarıyla bulunur)
   - Meal: `data/kaynak/tr.vakfi.txt` (`sure|ayet|metin`), birebir
 - DM Sans ve Lora sistemde (`/usr/share/fonts/truetype/google-fonts`). PNG'ler Playwright ile `/usr/bin/google-chrome` üzerinden alınır.
 - İçerik kuralları, tasarım kararları ve daha önce kullanılan ayetler claude.ai'deki "Ayet Hatim" projesinin `claude/calisma-kurallari.md` dokümanındadır. Her hafta önce o okunur, sonra "Yapılanlar" satırı güncellenir.
+
+## Metin kuralları (hesap yeni; 10 Aralık)
+- Kanca soru → sitedeki mealin tamamı → kısa, doğrulanmış ek bilgi → "💬 … Yorumlara yazın." ve "🔖 … kaydedin." → en fazla 3 etiket (#ayethatim + 2).
+- "Sıradaki konu" sorusu ve sure bağlantısı şimdilik yok. X sürümü 280 karakteri aşmaz.
+- Dini gün adları Türkçe yazımla: Regaip, Miraç, Berat, Kadir.
+- Görsellerde örnek hesapların düzeni kopyalanmaz. Günün Duası her duaya özel, anlamlı sahne ister (süs deseni yok).
