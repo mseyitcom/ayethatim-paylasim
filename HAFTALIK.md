@@ -11,7 +11,7 @@ Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan g
 - Ramazan için ayrı plan önerilir (kullanıcıya sorulur).
 - Kullanıcı, saatlerin istatistiklere göre ayarlanmasına izin verdi: en az 3–4 haftalık veriyle (`get_aggregated_post_metrics`, `list_posts` + `includeMetrics`) değiştirilir ve değişiklik kullanıcıya bildirilir.
 - **Pazar 23:00 · hazırlık:** Pazartesi–pazar için 14 içerik hazırlanır ve kullanıcıya onaya sunulur. Kullanıcı aynı oturumda "onay" yazınca pazartesi–cuma gönderileri Buffer'da planlanır.
-- **Çarşamba 23:00 · tamamlama:** Onaylanmış planın cumartesi ve pazar gönderileri Buffer'da planlanır. Buffer'ın ücretsiz planı en fazla 10 planlı gönderiye izin verdiği için (kuruluş sınırı `scheduledPosts: 10`; kanal başına mı toplam mı olduğu ilk çarşamba görülecek) iş ikiye bölünür. Sınır aşılırsa Buffer hata verir: o zaman yalnızca sığanlar planlanır, kalanlar plan dosyasında boş kalır ve kullanıcıya bildirilir.
+- **Çarşamba 23:00 · tamamlama:** Onaylanmış planın cumartesi ve pazar gönderileri Buffer'da planlanır. Buffer'ın ücretsiz planı en fazla 10 planlı gönderiye izin verdiği için (`scheduledPosts: 10`; 14 Aralık'ta görüldü: sınır **kanal başına** 10 planlı gönderi — pazartesi–cuma 10 gönderi kanalı doldurur) iş ikiye bölünür. Sınır aşılırsa Buffer hata verir: o zaman yalnızca sığanlar planlanır, kalanlar plan dosyasında boş kalır ve kullanıcıya bildirilir.
 
 ## Buffer
 - Kuruluş: "My organization" `6b1a6e88afc9fcb8e15c53f2`, saat dilimi Europe/Istanbul.
