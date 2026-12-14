@@ -82,18 +82,29 @@ def sahne_genis_ufuk(w, h):
 
 SAHNE = sahne_genis_ufuk
 
+
+def foto_sahne(yol):
+    """Gerçekçi görsel (ör. Figma'da üretilmiş fotoğraf) ile sahne: pencereyi kırparak doldurur."""
+    import base64, pathlib
+    veri = base64.b64encode(pathlib.Path(yol).read_bytes()).decode()
+    tur = "jpeg" if str(yol).lower().endswith((".jpg", ".jpeg")) else "png"
+    def sahne(w, h):
+        return (f'<image href="data:image/{tur};base64,{veri}" x="0" y="0" width="{w}" height="{h}" '
+                f'preserveAspectRatio="xMidYMid slice"/>')
+    return sahne
+
 def stil():
     return f"""
 .cerceve {{ position:absolute; inset:0; }}
 .metin {{ position:absolute; top:{TABAN+40}px; left:60px; right:60px; bottom:150px; display:flex; flex-direction:column;
   align-items:center; justify-content:center; text-align:center; }}
-.seri {{ font-size:25px; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--altin); }}
+.seri {{ font-size:{ICERIK.get('seri_px',25)}px; font-weight:600; letter-spacing:.26em; text-transform:uppercase; color:var(--altin); }}
 .seri::before, .seri::after {{ content:""; display:inline-block; width:40px; height:2px; background:var(--altin);
   opacity:.6; vertical-align:middle; margin:0 16px 5px; }}
 .ar {{ font-size:{ICERIK.get('ar_px',56)}px; line-height:1.8; color:var(--yesil); margin-top:14px; text-wrap:balance; max-width:{ICERIK.get('ar_genislik',960)}px; }}
 .tr {{ font-size:{ICERIK.get('tr_px',48)}px; line-height:1.3; color:var(--yazi); margin-top:14px; }}
 .tr b {{ font-weight:700; }}
-.kaynak {{ font-size:30px; color:var(--soluk); letter-spacing:.04em; margin-top:18px; }}
+.kaynak {{ font-size:{ICERIK.get('kaynak_px',30)}px; color:var(--soluk); letter-spacing:.04em; margin-top:18px; }}
 .alt {{ position:absolute; left:0; right:0; bottom:74px; display:flex; justify-content:center; }}
 """
 
