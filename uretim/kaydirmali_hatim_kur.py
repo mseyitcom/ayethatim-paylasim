@@ -111,9 +111,9 @@ def slaytlar():
 if __name__ == "__main__":
     ciftler = []
     for n, govde in slaytlar().items():
-        html = KOK / f"2026-12-17-2130-{n}.html"
+        html = KOK / f"2026-12-17-1300-{n}.html"
         html.write_text(sayfa(gren(op=0.06) + govde, STIL), encoding="utf-8")
-        ciftler.append((html, KOK / f"2026-12-17-2130-{n}.png"))
+        ciftler.append((html, KOK / f"2026-12-17-1300-{n}.png"))
     cek(ciftler)
     CIKTI.mkdir(exist_ok=True)
     for _, png in ciftler:
