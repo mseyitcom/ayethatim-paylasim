@@ -1,5 +1,5 @@
 """17 Aralık 2026 · Kaydırmalı: "Kendi hatminizi kurun: 4 adım" (site tanıtımı).
-Ekran görüntüleri yerel sitedeki örnek hatimden ("Ailece Kur'ân hatmi"; örnek adlar Ayşe, Mehmet, Zeynep, Ömer, Fatma).
+Ekran görüntüleri yerel sitedeki örnek hatimden ("Ailece Kur'ân hatmi"; örnek adlar Esma, Murat, Eğmen, Talha, Akif).
 Hatim bağlantısı "ayethatim.com/h/…" olarak gizlendi; yönetim bağlantısı kırpımın dışında.
 Vurgu çerçeveleri ekran görüntüsündeki öğe sınırları piksel taramasıyla ölçülerek çizilir (kırpım koordinatları)."""
 import shutil
@@ -24,8 +24,9 @@ STIL = """
 .adim { position:absolute; left:0; right:0; display:flex; justify-content:center; gap:14px; }
 .adim i { width:16px; height:16px; border-radius:50%; background:var(--cizgi); display:block; }
 .adim i.on { background:var(--yesil); width:44px; border-radius:8px; }
-.maddeler { position:absolute; left:100px; right:100px; display:flex; flex-direction:column; gap:58px; }
-.madde { display:flex; gap:28px; align-items:flex-start; font-size:37px; line-height:1.3; }
+.maddeler { position:absolute; left:100px; right:100px; display:flex; flex-direction:column; gap:40px; }
+.madde { display:flex; gap:28px; align-items:flex-start; font-size:35px; line-height:1.28; }
+.madde b { font-weight:700; color:var(--yesil); }
 .madde svg { flex:0 0 46px; margin-top:2px; }
 .halka svg { width:120px; height:120px; display:block; }
 """
@@ -75,12 +76,12 @@ def slaytlar():
         ekran("hatim-kur-tur", 170, 400, 740, 750, [(33, 50, 716, 244, 24)]))
     # 4 · paylaş
     s[4] = adim_slayt(3, "Bağlantıyı paylaşın",
-        "Size verilen bağlantıyı <b>WhatsApp</b>'tan<br>ya da kopyalayarak gönderin.",
-        ekran("hatim-kur-paylas", 150, 400, 780, 706, [(32, 460, 673, 565, 24)]))
+        "Size verilen bağlantıyı <b>WhatsApp</b>'tan<br>ya da kopyalayarak gönderin.<br><span style=\"color:var(--yesil)\"><b>Paylaşmak şart değil:</b> isterseniz hatminizi<br>tek başınıza da okuyabilirsiniz.</span>",
+        ekran("hatim-kur-paylas", 175, 430, 730, 706, [(32, 460, 673, 565, 24)]))
     # 5 · cüz al
     s[5] = adim_slayt(4, "Herkes cüzünü alır",
         "Bağlantıyı açan boş bir cüze dokunur, adını yazıp<br><b>“Üzerime al”</b> der ve ayet ayet okur.",
-        ekran("hatim-kur-al", 150, 420, 780, 706))
+        ekran("hatim-kur-al", 150, 420, 780, 706, [(32, 311, 673, 399, 24)]))
     # 6 · pano
     s[6] = f"""<div class="etiket" style="top:80px">Sonra</div>
 <div class="baslik" style="top:126px">Hatim birlikte tamamlanır</div>
@@ -91,17 +92,18 @@ def slaytlar():
     tik = ('<svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="23" r="22" fill="#1f7a4d"/>'
            '<path d="M13 23.5 L20 30.5 L33 16.5" fill="none" stroke="#fbf7ec" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     maddeler = [
+        "<b>Paylaşmak şart değil:</b> hatminizi kimseyle paylaşmadan tek başınıza da okuyabilirsiniz.",
         "Üyelik gerekmez; ücret ve reklam yoktur.",
         "Özel hatimler arama motorlarına kapalıdır; bağlantıyı bilmeyen göremez.",
         "Hatmi kuran kişi kutuları başkaları adına dağıtabilir, telefonla haber verenler adına okundu sayabilir.",
         "Kutu, okuyana ya da bırakana kadar sizde kalır; süre yoktur.",
     ]
-    m = '<div class="maddeler" style="top:450px">' + "".join(f'<div class="madde">{tik}<div>{t}</div></div>' for t in maddeler) + '</div>'
-    halka = '<div class="halka" style="position:absolute; left:480px; top:120px">' + isaret() + '</div>'
+    m = '<div class="maddeler" style="top:410px">' + "".join(f'<div class="madde">{tik}<div>{t}</div></div>' for t in maddeler) + '</div>'
+    halka = '<div class="halka" style="position:absolute; left:480px; top:96px">' + isaret() + '</div>'
     s[7] = f"""{halka}
-<div class="baslik" style="top:280px; font-size:70px">Bilmekte fayda var</div>
+<div class="baslik" style="top:250px; font-size:70px">Bilmekte fayda var</div>
 {m}
-<div class="aciklama" style="top:1120px; font-size:32px; color:var(--soluk)">ayethatim.com · Hatimlerim</div>
+<div class="aciklama" style="top:1150px; font-size:32px; color:var(--soluk)">ayethatim.com · Hatimlerim</div>
 <div class="alt">{logo()}</div>"""
     return s
 
