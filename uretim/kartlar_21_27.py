@@ -98,7 +98,7 @@ def araf126():
 </svg>"""
     govde = f"""{svg}
 <div class="etiket" style="top:270px; color:#d9bf73">Kur'ân'dan dualar</div>
-<div class="tr lora" style="top:322px; font-size:40px; color:#cfc4a4">Firavun'un sihirbazlarının duası</div>
+<div class="tr lora" style="top:322px; font-size:40px; color:#cfc4a4">Tehdit karşısında sabır duası</div>
 <div class="ar" style="top:430px; left:130px; right:130px; font-size:76px; line-height:1.85; color:#e6c879">{parca(7, 126, 10, 15, (13,))}</div>
 <div class="tr" style="top:760px; left:140px; right:140px; font-size:50px; color:#f6ecd0">Ey Rabbimiz! <b>Bize bol bol sabır ver,</b><br>müslüman olarak canımızı al</div>
 <div class="kaynak" style="top:920px; color:#b9ad8a">(A'râf, 126)</div>
