@@ -60,4 +60,5 @@ Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği 
 - Kanca soru → sitedeki mealin tamamı → kısa, doğrulanmış ek bilgi → "💬 … Yorumlara yazın." ve "🔖 … kaydedin." → en fazla 3 etiket (#ayethatim + 2).
 - "Sıradaki konu" sorusu ve sure bağlantısı şimdilik yok. X sürümü 280 karakteri aşmaz.
 - Dini gün adları Türkçe yazımla: Regaip, Miraç, Berat, Kadir.
+- Dua kartlarında ve açıklamalarda kıssadaki kişiler duanın özüne uygun biçimde anılır; dikkat dağıtan ya da yadırganacak nitelemeler başlıkta ve açıklamada kullanılmaz (23 Aralık, kullanıcı: A'râf 126 için "Firavun'un sihirbazlarının duası" alakasız bulundu; başlık "Tehdit karşısında sabır duası" yapıldı, açıklamada "Hz. Mûsâ'nın mucizesini görüp iman edenler" denildi). Bilgi doğru olsa da önce kişinin ne yaptığı (iman etti, sabretti) anlatılır.
 - Görsellerde örnek hesapların düzeni kopyalanmaz. Günün Duası her duaya özel, anlamlı sahne ister (süs deseni yok).
