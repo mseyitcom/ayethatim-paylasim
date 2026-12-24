@@ -3,12 +3,13 @@
 Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan görselleri ve onları üreten betikleri tutar. Görseller herkese açıktır, çünkü Buffer onları buradaki adreslerden alır (`raw.githubusercontent.com/mseyitcom/ayethatim-paylasim/main/...`).
 
 ## Takvim (Europe/Istanbul, 10 Aralık 2026'da kullanıcıyla kararlaştırıldı)
-- **07:00 · Günün Duası** (sabit seri), üç platform.
+- **07:00 · Sabah kartı** (24 Aralık 2026'dan beri; Günün Duası kullanıcının isteğiyle durduruldu: görsel olarak yeterince estetik bulunmadı, etkileşimi düşüktü). Kısa, güçlü bir ayet cümlesi + güçlü tek görsel; akşam kartlarından ayrı renk konsepti. Instagram ve Facebook'ta 7 sn'lik dikey Reels, X'te görsel.
 - **20:30 · dönüşümlü içerik** Instagram ve Facebook'ta; aynı içerik **X'te 13:00**.
 - **Perşembe 20:30:** haftalık site tanıtımı (ör. "Cuma gecesi bir ayet de siz okuyun"; haftada yalnızca bir kez). X'te 13:00.
 - **Cuma:** dönüşümlü içerik **10:30**'da ve cumaya dair (Cuma suresi, Kur'ân'la cuma); X dahil.
 - **Kandil günleri:** kandil görseli **09:30** (insanlar gündüzden paylaşmaya başlıyor); o gün dönüşümlü içerik yerine geçer.
 - Ramazan için ayrı plan önerilir (kullanıcıya sorulur).
+- Kullanıcı (24 Aralık) içerik yapısının da etkileşime göre zamanla düzenlenmesini istedi: pazar hazırlığı her hafta son 2–4 haftanın metriklerine bakar, içerik karışımını ayarlar ve kısa bir notla bildirir.
 - Kullanıcı, saatlerin istatistiklere göre ayarlanmasına izin verdi: en az 3–4 haftalık veriyle (`get_aggregated_post_metrics`, `list_posts` + `includeMetrics`) değiştirilir ve değişiklik kullanıcıya bildirilir.
 - **Pazar 23:00 · hazırlık:** Pazartesi–pazar için 14 içerik hazırlanır ve kullanıcıya onaya sunulur. Kullanıcı aynı oturumda "onay" yazınca pazartesi–cuma gönderileri Buffer'da planlanır.
 - **Çarşamba 23:00 · tamamlama:** Onaylanmış planın cumartesi ve pazar gönderileri Buffer'da planlanır. Buffer'ın ücretsiz planı en fazla 10 planlı gönderiye izin verdiği için (`scheduledPosts: 10`; 14 Aralık'ta görüldü: sınır **kanal başına** 10 planlı gönderi — pazartesi–cuma 10 gönderi kanalı doldurur) iş ikiye bölünür. Sınır aşılırsa Buffer hata verir: o zaman yalnızca sığanlar planlanır, kalanlar plan dosyasında boş kalır ve kullanıcıya bildirilir.
@@ -16,8 +17,8 @@ Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan g
 ## Buffer
 - Kuruluş: "My organization" `6b1a6e88afc9fcb8e15c53f2`, saat dilimi Europe/Istanbul.
 - Kanallar:
-  - Instagram ayethatim (business) `6b1a97a75ead0a865d808942`: `metadata.instagram = {type: "post", shouldShareToFeed: true}`
-  - Facebook Ayet Hatim (page) `6b1a97ed5ead0a865d808d18`: `metadata.facebook = {type: "post"}`
+  - Instagram ayethatim (business) `6b1a97a75ead0a865d808942`: görsel `metadata.instagram = {type: "post", shouldShareToFeed: true}`; video (sabah kartı Reels'i) `{type: "reel", shouldShareToFeed: true}`
+  - Facebook Ayet Hatim (page) `6b1a97ed5ead0a865d808d18`: görsel `metadata.facebook = {type: "post"}`; dikey video `{type: "reel"}`
   - X AyetHatim `6b1a98285ead0a865d80902f`: metin en fazla 280 karakter
 - Görsel: önce bu depoya gönderilir, sonra `upload_asset` (url = raw adres) ile Buffer'a alınır. Gönderi `create_post` ile, `mode: customScheduled`, `dueAt: YYYY-MM-DDT07:00:00+03:00` / `16:00`, `schedulingType: automatic` ve `altText` ile oluşturulur.
 - Ücretli tanıtım yapılmaz. `shareNow` kullanılmaz.
@@ -33,9 +34,11 @@ Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan g
     {
       "tarih": "2026-12-14",
       "saat": "07:00",
-      "seri": "Günün Duası",
-      "kaynak": "Bakara 2/286",
-      "gorsel": "2026-12/2026-12-14-0700.png",
+      "seri": "Sabah kartı (fotoğraflı)",
+      "kaynak": "Necm 53/39–40",
+      "gorsel": "2026-12/2026-12-28-0700.png",
+      "video": "videolar/2026-12/2026-12-28-0700-sabah-necm.mp4",
+      "instagram_tur": "reel", "facebook_tur": "reel",
       "metin_uzun": "Instagram ve Facebook için",
       "metin_x": "X için, en fazla 280 karakter",
       "alt": "Görsel açıklaması",
@@ -45,14 +48,17 @@ Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan g
 }
 ```
 
-Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği `buffer` alanına yazılır. Çarşamba görevi kimliği boş olan ve onaylanmış gönderileri planlar.
+`video` varsa Instagram ve Facebook'a video (reel) gider, X'e `gorsel`. Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği `buffer` alanına yazılır. Çarşamba görevi kimliği boş olan ve onaylanmış gönderileri planlar.
 
 ## Üretim
-- Betikler `uretim/` klasöründedir: `ortak.py` (logo, gren, PNG'ye çevirme), `gunun_duasi.py` (kemer pencereli Günün Duası; her duaya yeni `SAHNE`), `ayet_gorsel.py` (metafor kartı örneği), `ozel_gun_kandil.py` (kandil görseli). Günlük dosya kalıbı: `gun_2026_12_10.py`.
+- Betikler `uretim/` klasöründedir: `ortak.py` (logo, gren, PNG'ye çevirme), `sabah_28_03.py` (sabah kartı örneği: fotoğraflı ve kâğıt zeminli grafik kartlar), `hareket.py` (kart PNG'sinden 7 sn'lik 1080×1920 Reels), `kartlar_28_03.py` (akşam kartları örneği), `plan_w53.py` (plan dosyası üretimi ve tırnaklı meal denetimi), `gunun_duasi.py` (eski Günün Duası, artık kullanılmıyor), `ayet_gorsel.py` (metafor kartı örneği), `ozel_gun_kandil.py` (kandil görseli). Günlük dosya kalıbı: `gun_2026_12_10.py`.
 - Yazı tipleri ve kaynak metinler özel `mseyitcom/AyetHatim` deposundan alınır (oturuma `add_repo` ile okuma erişimiyle eklenir) ve bu depoya konmaz:
   - `data/kaynak/font/AmasyaMushaf-Regular.ttf` ve `public/assets/fonts/figtree-800-latin.woff2` → `uretim/fonts/`
   - Arapça: `data/kaynak/abay-quran-diyanet-ist_v2026.4.txt` (genel ayet no, `diyanet-kuran.json` sayılarıyla bulunur)
   - Meal: `data/kaynak/tr.vakfi.txt` (`sure|ayet|metin`), birebir
+- Sabah kartı başlık yazı tipi Playfair Display: `npm i @fontsource/playfair-display`, `files/playfair-display-latin(-ext)-{400,700,800,900}-{normal,italic}.woff2` dosyaları `uretim/fonts/` altına; `uretim/sabah.css` bunları unicode aralıklarıyla tanımlar.
+- Sabah kartı fotoğrafları Figma'da (`DBAH9TDtPsx5gxCMRlfqGZ`, generate_image) üretilir, haftaya ait tarih başlıklı ayrı Section'a konur; www.figma.com bu ortamdan indirilemiyorsa kullanıcı dışa aktarıp gönderir. Fotoğraflar `uretim/fotolar/` altına JPEG (1080×1350) olarak konur.
+- Sabah kartı renkleri: fotoğraflıda koyu sinematik fotoğraf + üstte karartma, krem yazı, mercan vurgu `#f29b7a`; grafikte kâğıt `#f3ece2`, mürekkep `#1e1a16`, kiremit `#b23b26`. Akşam kartları krem/yeşil/altın düzende kalır.
 - DM Sans ve Lora sistemde (`/usr/share/fonts/truetype/google-fonts`). PNG'ler Playwright ile `/usr/bin/google-chrome` üzerinden alınır.
 - İçerik kuralları, tasarım kararları ve daha önce kullanılan ayetler claude.ai'deki "Ayet Hatim" projesinin `claude/calisma-kurallari.md` dokümanındadır. Her hafta önce o okunur, sonra "Yapılanlar" satırı güncellenir.
 
@@ -61,4 +67,4 @@ Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği 
 - "Sıradaki konu" sorusu ve sure bağlantısı şimdilik yok. X sürümü 280 karakteri aşmaz.
 - Dini gün adları Türkçe yazımla: Regaip, Miraç, Berat, Kadir.
 - Dua kartlarında ve açıklamalarda kıssadaki kişiler duanın özüne uygun biçimde anılır; dikkat dağıtan ya da yadırganacak nitelemeler başlıkta ve açıklamada kullanılmaz (23 Aralık, kullanıcı: A'râf 126 için "Firavun'un sihirbazlarının duası" alakasız bulundu; başlık "Tehdit karşısında sabır duası" yapıldı, açıklamada "Hz. Mûsâ'nın mucizesini görüp iman edenler" denildi). Bilgi doğru olsa da önce kişinin ne yaptığı (iman etti, sabretti) anlatılır.
-- Görsellerde örnek hesapların düzeni kopyalanmaz. Günün Duası her duaya özel, anlamlı sahne ister (süs deseni yok).
+- Görsellerde örnek hesapların düzeni kopyalanmaz; örneklerden tür ve fikir alınır. Sabah kartında büyük yazı ayetin birebir meal parçasıdır (kendi yorum cümlemiz değil); kaynak kartta "SURE · ayet" biçiminde.
