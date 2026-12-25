@@ -1,0 +1,177 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Figtree;src:url(Figtree.ttf);font-weight:300 900}
+body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1920" height="1080"></canvas><img id="kart" src="kart.png" style="display:none">
+<script>
+const T=__TM__,V=__V__,cv=document.getElementById('c');let g=cv.getContext('2d',{willReadFrequently:true});
+const N=6236,TAU=Math.PI*2;
+const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k;
+const ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>1-Math.pow(1-cl(x),3),back=x=>{x=cl(x);return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
+const w=(t,a,b,fi=.4,fo=.35)=>cl((t-a)/fi)*cl((b-t)/fo);
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const mix=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k,(a[3]??1)+((b[3]??1)-(a[3]??1))*k];
+const DIM=hex('#1c4a34'),DIM2=hex('#173d2b'),GR=hex('#45b27c'),GR2=hex('#2c8a5c'),GO=hex('#efc55f'),GO2=hex('#c99a35'),CR=hex('#fff3cf');
+// ---- veri
+const su=new Int16Array(N),ay=new Int16Array(N),first=[];{let k=0;V.n.forEach((n,i)=>{first.push(k);for(let a=0;a<n;a++){su[k]=i;ay[k++]=a+1}})}
+const J=V.j,jf=[],jn=Array(31).fill(0);J.forEach((j,i)=>{if(jf[j]===undefined)jf[j]=i;jn[j]++});
+const MID=3117,ALAK=first[95],SEC=V.sec,secset=new Set(SEC);
+const ordS=[...V.ro.keys()].sort((a,b)=>V.ro[a]-V.ro[b]),ord=new Float32Array(N),ordSt=[];{let k=0;ordS.forEach(s=>{ordSt.push(k/N);for(let a=0;a<V.n[s];a++)ord[first[s]+a]=k++/N})}
+const rnd=new Float32Array(N),rn2=new Float32Array(N);{let r=7;const R=()=>{r=(r*9301+49297)%233280;return r/233280};for(let i=0;i<N;i++){rnd[i]=R();rn2[i]=R()}}
+// ---- yerleşimler: x,y,w,h,açı
+const mk=f=>{const o={x:new Float32Array(N),y:new Float32Array(N),w:new Float32Array(N),h:new Float32Array(N),r:new Float32Array(N)};for(let i=0;i<N;i++){const a=f(i);o.x[i]=a[0];o.y[i]=a[1];o.w[i]=a[2];o.h[i]=a[3];o.r[i]=a[4]||0}return o};
+const C=116,P=14.8,GX=960-C*P/2,GY=74;
+const gx=i=>GX+(i%C+.5)*P,gy=i=>GY+(Math.floor(i/C)+.5)*P;
+const G_=mk(i=>[gx(i),gy(i),12.2,12.2]);
+const S_=mk(i=>[gx(i),gy(i)+(i<=MID?-15:17),12.2,12.2]);
+const RX=845,RY=472,R0=105,A0=-44.7*Math.PI/180,DA=TAU/114,RP=5.4;
+const rayA=s=>A0+(s+.5)*DA;
+const R_=mk(i=>{const s=su[i],k=ay[i]-1,row=Math.floor(k/3),n=V.n[s],inrow=Math.min(3,n-row*3),c=k%3-(inrow-1)/2,ra=R0+row*RP,aw=ra*DA*.84/3,a=rayA(s);
+ return[RX+ra*Math.cos(a)-c*aw*Math.sin(a),RY+ra*Math.sin(a)+c*aw*Math.cos(a),4.3,aw*.84,a]});
+const JW=1770/30,JB=842,JP=7.9;
+const jx=j=>75+(j-.5)*JW;
+const J_=mk(i=>{const j=J[i],k=i-jf[j];return[jx(j)+(k%6-2.5)*JP,JB-(Math.floor(k/6)+.5)*JP,6.6,6.6]});
+// 30. cüzün 37 suresi
+const KW=1720/37,KB=690;const kx=q=>100+(q+.5)*KW;
+const K_=mk(i=>{if(J[i]!=30)return[J_.x[i],J_.y[i]+60,6.6,6.6];const q=su[i]-77,k=ay[i]-1;return[kx(q)+(k%2-.5)*18,KB-(Math.floor(k/2)+.5)*18,15.6,15.6]});
+// Mekkî / Medenî
+const md=i=>V.md[su[i]];let ca=0,cb=0;const MP=13.9,MR=54,MX=960-(86*MP+31*MP+56)/2;
+const M_=mk(i=>{if(md(i)){const k=cb++;return[MX+86*MP+56+(Math.floor(k/MR)+.5)*MP,92+(k%MR+.5)*MP,11.6,11.6]}const k=ca++;return[MX+(Math.floor(k/MR)+.5)*MP,92+(k%MR+.5)*MP,11.6,11.6]});
+// logo
+const DROP=new Path2D("M50 37 L59.23 20.01 A10.5 10.5 0 1 0 40.77 20.01Z"),LX=960,LY=300,LS=4.7;
+function logo(ctx,x,y,s,green='#45b27c',gold='#e7bd55',f=()=>1){for(let i=0;i<8;i++){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.rotate(i*Math.PI/4);ctx.scale(f(i),f(i));ctx.translate(-50,-50);ctx.fillStyle=i?gold:green;ctx.fill(DROP);ctx.restore()}ctx.fillStyle=gold;ctx.beginPath();ctx.arc(x,y,7*s,0,TAU);ctx.fill()}
+let logoG=new Uint8Array(N);
+const O_=(()=>{const cc=document.createElement('canvas');cc.width=cc.height=1000;const q=cc.getContext('2d');logo(q,500,500,10,'#00ff00','#ff0000');const d=q.getImageData(0,0,1000,1000).data;
+ let pts;for(let p=9;p>4;p-=.05){pts=[];for(let y=p/2;y<1000;y+=p)for(let x=p/2;x<1000;x+=p){const o=((y|0)*1000+(x|0))*4;if(d[o+3]>200)pts.push([x,y,d[o+1]>128?1:0])}if(pts.length>=N){O_p=p;break}}
+ // fazlalığı eşit aralıklarla at
+ const ex=pts.length-N;if(ex>0){const st=pts.length/ex;for(let k=ex-1;k>=0;k--)pts.splice(Math.floor(k*st),1)}
+ pts.sort((a,b)=>Math.atan2(a[1]-500,a[0]-500)-Math.atan2(b[1]-500,b[0]-500));
+ return mk(i=>{logoG[i]=pts[i][2];return[LX+(pts[i][0]-500)/10*LS,LY+(pts[i][1]-500)/10*LS,O_p/10*LS*.94,O_p/10*LS*.94]})})();var O_p;
+// ---- renkler
+const rayC=s=>{const k=Math.pow(s/113,.55);const c=mix(GO,GR,k);return s%2?c:mix(c,DIM,.28)};const RC=[...Array(114).keys()].map(rayC);
+const SM=new Set([102,107,109]);
+const jc=j=>{const c=mix(GO,GR,(j-1)/29);return j%2?c:mix(c,DIM,.22)};const JC=[...Array(31).keys()].map(jc);
+const fade=(c,a)=>[c[0],c[1],c[2],a];
+// zaman çizelgesi: yerleşim değişimleri
+const tR=T.s1-.35,tJ=T.s3a-.25,tK=T.s4-.55,tS=T.s5a-.75,tG2=T.s6a-.8,tM=T.s8-.75,tG3=T.s9-.7,tO=T.KAP-1.25;
+const LAY=[[-9,G_,.1,0],[tR,R_,1.15,.75,i=>su[i]/114],[tJ,J_,1.1,.7,i=>J[i]/30],[tK,K_,.95,.35,i=>rn2[i]],[tS,S_,1.1,.6,i=>rn2[i]],[tG2,G_,.8,0],[tM,M_,1.1,.5,i=>rn2[i]],[tG3,G_,1.0,.5,i=>rn2[i]],[tO,O_,1.25,.55,i=>rnd[i]]];
+const sweep0=T.s7+.2,sweep1=T.s7_+1.35;
+const COL=[
+ [-9,i=>{const s=su[i];return s%2?GR:GR2}],
+ [T.alti-.5,i=>mix(su[i]%2?GR:GR2,DIM,.35)],
+ [tR,i=>RC[su[i]]],
+ [T.s2a-.1,i=>su[i]==1?GO:mix(RC[su[i]],DIM2,.78)],
+ [T.s2b,i=>SM.has(su[i])?CR:mix(RC[su[i]],DIM2,.55)],
+ [tJ,i=>JC[J[i]]],
+ [T.s3b-.1,i=>J[i]==2?GO:mix(JC[J[i]],DIM2,.72)],
+ [T.s3c-.1,i=>J[i]==30?GR:J[i]==2?GO:mix(JC[J[i]],DIM2,.72)],
+ [tK,i=>J[i]!=30?fade(DIM2,0):su[i]%2?GO:GR],
+ [tS,i=>i<=MID?mix(GR,GR2,.35):mix(GO,GO2,.55)],
+ [T.s5b-.05,i=>i==MID?CR:i<MID?mix(GR,GR2,.55):mix(GO,GO2,.75)],
+ [T.s6a-.7,i=>i==0?GO:DIM],
+ [T.basta-.1,i=>i==ALAK?CR:DIM],
+ [T.s7-.1,(i,t)=>{const c=(t-sweep0)/(sweep1-sweep0),p=cl(c);const q=p;const d=(q-ord[i])*(sweep1-sweep0);const f=mix(GO,GR2,Math.pow(ord[i],.8));return d<0?DIM2:mix(CR,f,cl(d/.35))}],
+ [tM,i=>md(i)?(su[i]%2?GO:mix(GO,GO2,.7)):(su[i]%2?GR:GR2)],
+ [tG3,i=>secset.has(i)?CR:DIM2],
+ [T.s10a-.1,(i,t)=>{const d=(t-T.s10a-.25-rnd[i]*(T.s10b_-T.s10a-.1));return d<0?DIM2:mix(CR,rn2[i]>.5?GR:mix(GR,GR2,.45),cl(d/.5))}],
+ [tO,i=>logoG[i]?GR:hex('#e7bd55')]];
+// ---- kamera
+const CAM=[[-9,16,gx(3)+P*.5,GY+2.15*P,0],[.2,16,gx(3)+P*.5,GY+2.15*P,.01],[1.05,1,960,540,3.1],[T.s2a+.2,1.06,1000,520,1.4],[T.s2b-.15,3.3,905,345,1.15],[tJ,1,960,540,1.1],[T.basta-.15,3.4,gx(ALAK),gy(ALAK)-62,1.75],[T.s7-.35,1,960,540,1.0]];
+function cam(t){let k=0;while(k+1<CAM.length&&t>=CAM[k+1][0])k++;const b=CAM[k],a=CAM[Math.max(0,k-1)];const e=b[4]?ease((t-b[0])/b[4]):1;
+ const z=Math.exp(lerp(Math.log(a[1]),Math.log(b[1]),e));let q=e;if(Math.abs(a[1]-b[1])>.01)q=(1/z-1/a[1])/(1/b[1]-1/a[1]);
+ let x=lerp(a[2],b[2],q),y=lerp(a[3],b[3],q);if(k>=3&&k<=4){}return[z*(1+.0),x,y]}
+let cz=1,cx=960,cy=540;const sx=x=>960+(x-cx)*cz,sy=y=>540+(y-cy)*cz;
+// ---- arka plan
+const bg=document.createElement('canvas');bg.width=1920;bg.height=1080;{const q=bg.getContext('2d');const r=q.createRadialGradient(960,440,80,960,520,1250);r.addColorStop(0,'#114330');r.addColorStop(.5,'#0b3023');r.addColorStop(1,'#051a12');q.fillStyle=r;q.fillRect(0,0,1920,1080);const d=q.getImageData(0,0,1920,1080);let s=9;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const n=(s%7)-3;d.data[i]+=n;d.data[i+1]+=n;d.data[i+2]+=n}q.putImageData(d,0,0)}
+const tl=document.createElement('canvas');tl.width=1920;tl.height=1080;const h=tl.getContext('2d',{willReadFrequently:true});
+const gl=document.createElement('canvas');gl.width=480;gl.height=270;const b_=gl.getContext('2d',{willReadFrequently:true});
+const px=new Float32Array(N),py=new Float32Array(N);
+function tiles(t){[cz,cx,cy]=cam(t);h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,1920,1080);
+ let k=0;while(k+1<LAY.length&&t>=LAY[k+1][0])k++;const L=LAY[k],A=(LAY[k-1]||L)[1],B=L[1];
+ let c=0;while(c+1<COL.length&&t>=COL[c+1][0])c++;const cf=COL[c][1],cp=c?COL[c-1][1]:cf,cm=c?cl((t-COL[c][0])/.55):1;
+ const big=[];
+ for(let i=0;i<N;i++){const u=L[4]?L[4](i):0,e=k?ease((t-L[0]-u*L[3])/L[2]):1;let x,y,ww,hh,r;
+  if(e>=1){x=B.x[i];y=B.y[i];ww=B.w[i];hh=B.h[i];r=B.r[i]}else{const ax=A.x[i],ay_=A.y[i],bx=B.x[i],by=B.y[i];const s=Math.sin(e*Math.PI)*.10;x=lerp(ax,bx,e)-(by-ay_)*s;y=lerp(ay_,by,e)+(bx-ax)*s;ww=lerp(A.w[i],B.w[i],e);hh=lerp(A.h[i],B.h[i],e);r=lerp(A.r[i],B.r[i],e)}
+  px[i]=x;py[i]=y;const X=sx(x),Y=sy(y),W=ww*cz,H=hh*cz;if(X<-W||X>1920+W||Y<-H||Y>1080+H)continue;
+  let q=cf(i,t);if(cm<1)q=mix(cp(i,t),q,cm);const al=q[3]??1;if(al<.02)continue;
+  h.globalAlpha=al;h.fillStyle=`rgb(${q[0]|0},${q[1]|0},${q[2]|0})`;
+  if(r){const co=Math.cos(r),si=Math.sin(r);h.setTransform(co,si,-si,co,X,Y);h.fillRect(-W/2,-H/2,W,H);h.setTransform(1,0,0,1,0,0)}
+  else if(W>17){h.beginPath();h.roundRect(X-W/2,Y-H/2,W,H,W*.16);h.fill();if(cz>4){const o=cl((cz-4)/3);const gr=h.createLinearGradient(0,Y-H/2,0,Y+H/2);gr.addColorStop(0,`rgba(255,255,255,${.16*o})`);gr.addColorStop(1,`rgba(0,0,0,${.16*o})`);h.fillStyle=gr;h.fill();big.push([i,X,Y,W,o])}}
+  else h.fillRect(X-W/2,Y-H/2,W,H)}
+ h.globalAlpha=1;h.textAlign='center';h.textBaseline='middle';for(const[i,X,Y,W,o]of big){h.globalAlpha=o;h.fillStyle='rgba(255,247,222,.86)';h.font=`700 ${W*.125}px Figtree`;h.fillText(V.nm[su[i]],X,Y-W*.23);h.fillStyle='#fffaf0';h.font=`800 ${W*.36}px Figtree`;h.fillText(ay[i],X,Y+W*.09)}h.globalAlpha=1;
+}
+function compose(ctx,glow=.75){ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';ctx.drawImage(bg,0,0);
+ b_.clearRect(0,0,480,270);b_.filter='blur(5px)';b_.drawImage(tl,0,0,480,270);b_.filter='none';
+ ctx.globalCompositeOperation='lighter';ctx.globalAlpha=glow;ctx.imageSmoothingQuality='high';ctx.drawImage(gl,0,0,1920,1080);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.drawImage(tl,0,0)}
+// ---- yazı araçları
+function txt(s,x,y,fs,o=1,col='#fff3cf',al='center',wt=800,sh=18,ls=0){if(o<=0)return;g.save();g.globalAlpha=o;g.font=`${wt} ${fs}px Figtree`;g.letterSpacing=ls+'px';g.textAlign=al;g.textBaseline='middle';g.shadowColor='rgba(3,18,12,.95)';g.shadowBlur=sh;g.fillStyle=col;g.fillText(s,x,y);if(sh>20)g.fillText(s,x,y);g.restore()}
+function dark(x,y,rx,ry,o){if(o<=0)return;g.save();g.globalAlpha=o;g.translate(x,y);g.scale(rx,ry);const r=g.createRadialGradient(0,0,0,0,0,1);r.addColorStop(0,'rgba(4,22,15,.93)');r.addColorStop(.55,'rgba(4,22,15,.72)');r.addColorStop(1,'rgba(4,22,15,0)');g.fillStyle=r;g.fillRect(-1,-1,2,2);g.restore()}
+function tag(s,x,y,fs,o,{col='#fff3cf',line=null,br='#efc55f'}={}){if(o<=0)return;g.save();g.globalAlpha=o;g.font=`800 ${fs}px Figtree`;const W=g.measureText(s).width+fs*1.3,H=fs*1.72;
+ if(line){g.strokeStyle=br;g.lineWidth=2.5;g.beginPath();g.moveTo(line[0],line[1]);g.lineTo(x,y);g.stroke()}
+ g.shadowColor='rgba(0,0,0,.55)';g.shadowBlur=24;g.fillStyle='rgba(6,30,21,.95)';g.beginPath();g.roundRect(x-W/2,y-H/2,W,H,H*.3);g.fill();g.shadowColor='transparent';g.strokeStyle=br;g.lineWidth=2.2;g.stroke();g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.fillText(s,x,y+fs*.04);g.restore()}
+function ping(x,y,t,o,col='#fff3cf',R=52,r0=9){if(o<=0)return;g.save();g.strokeStyle=col;for(let q=0;q<2;q++){const p=(t*.75+q/2)%1;g.globalAlpha=o*(1-p)*.95;g.lineWidth=3.5;g.beginPath();g.arc(x,y,r0+p*R,0,TAU);g.stroke()}g.restore()}
+const CAP=[[T.s0-.05,T.alti-.12,["Şu anda gördüğünüz her kutu, Kur'ân'dan bir ayet."]],[T.alti-.05,T.s0_+.45,["6236 ayet… tek ekranda."]],[T.s1,T.s1_+.5,["Haritayı surelere ayıralım: 114 sure."]],[T.s2a,T.s2a_+.4,["En geniş alan Bakara'nın: 286 ayet."]],[T.s2b,T.s2b_+.6,["En küçükler Asr, Kevser ve Nasr: üçer ayet."]],[T.s3a,T.s3a_+.5,["Şimdi cüzlere bakalım."]],[T.s3b,T.s3b_+.35,["2. cüzde 111 ayet var,"]],[T.s3c,T.s3c_+.4,["30. cüzde ise 564."]],[T.s4,T.s4_+.8,["30. cüze tam 37 sure sığar."]],[T.s5a,T.s5a_+.45,["Haritanın tam ortası neresi?"]],[T.s5b,T.s5b_+.6,["3118. ayet: Şuarâ suresinde."]],[T.s6a,T.s6a_+.55,["Peki ilk inen ayet nerede?"]],[T.basta,T.s6b_+.4,["Başta değil… burada, haritanın sonlarında."]],[T.s7,T.s7_+1.2,["Çünkü mushaftaki sıra, iniş sırası değildir."]],[T.s8,T.s8_+.6,["Yaygın kabule göre 86 sure Mekkî, 28 sure Medenî'dir."]],[T.s9,T.s9_+1.2,["Haritaya dağılmış 14 de secde ayeti vardır."]],[T.s10a,T.s10a_+.25,["Ayet Hatim'de bu kutuları birlikte okuyoruz."]],[T.s10b,T.s10b_+.2,["Okunan her ayetle, bir kutu daha yeşile dönüyor."]]];
+const HEAD=[[1.6,tR,"KUR'ÂN'IN HARİTASI"],[tR+.5,tJ,"114 SURE · HER IŞIN BİR SURE"],[tJ+.4,tK,"30 CÜZ · CÜZLERDEKİ AYET SAYISI"],[tK+.4,tS,"30. CÜZÜN SURELERİ"],[tS+.4,tG2,"HARİTANIN ORTASI"],[tG2+.4,T.s7-.3,"İLK İNEN AYET · TERCİH EDİLEN GÖRÜŞE GÖRE"],[T.s7,tM,"İNİŞ SIRASINA GÖRE SURELER"],[tM+.4,tG3,"MEKKÎ VE MEDENÎ SURELER · YAYGIN KABULE GÖRE"],[tG3+.4,T.s10a-.2,"14 SECDE AYETİ"],[T.s10a,tO,"ORTAK HATİM · TEMSİLÎ GÖSTERİM"]];
+function over(t){
+ // büyük sayaç
+ {const o=w(t,T.alti-.1,tR-.05,.35,.4);dark(960,455,760,330,o);const v=Math.round(N*eo((t-T.alti+.1)/1.7));txt(String(v),960,430,300,o,'#fff3cf','center',800,40,-9);txt('AYET',960,612,62,o*cl((t-T.alti-.5)/.4),'#efc55f','center',800,20,16)}
+ // sureler
+ {const o=w(t,tR+1.2,T.s2b-.35);const[X,Y]=[sx(RX),sy(RY)];txt('114',X,Y-10*cz,74*cz,o,'#fff3cf','center',800,10,-2);txt('SURE',X,Y+42*cz,24*cz,o,'#efc55f','center',800,8,4);
+  const o2=w(t,T.s2a+.35,T.s2b-.2);const a=rayA(1),R=R0+96*RP;const X2=sx(RX+(R+6)*Math.cos(a)),Y2=sy(RY+(R+6)*Math.sin(a));tag('Bakara · 286 ayet',X2+262,Y2+56,52,o2,{line:[X2,Y2]});
+  [[102,'Asr',T.asr,-210,-190],[107,'Kevser',T.kevser,-75,-300],[109,'Nasr',T.nasr,120,-205]].forEach(([s,n,ti,dx,dy])=>{const oo=w(t,ti-.05,tJ-.05,.3);const a=rayA(s),X=sx(RX+(R0+3)*Math.cos(a)),Y=sy(RY+(R0+3)*Math.sin(a));ping(X,Y,t-ti,oo,'#fff3cf',34,6);tag(n+' · 3',X+dx,Y+dy,42,oo,{line:[X,Y]})})}
+ // cüzler
+ for(let j=1;j<=30;j++){const o=w(t,tJ+1.0+j*.02,tK),x=sx(jx(j)),hl=(j==2&&t>T.s3b-.1)||(j==30&&t>T.s3c-.1),any=cl((t-T.s3b)/.4);txt(String(j),x,JB+24,21,o*(hl?1:lerp(.85,.45,any)),hl?'#fff3cf':'#b9d8c6','center',800,6);const top=JB-Math.ceil(jn[j]/6)*JP;const oc=w(t,tJ+1.3+j*.03,tK);if(!hl)txt(String(jn[j]),x,top-17,19,oc*lerp(.9,.3,any),'#fff3cf','center',700,6)}
+ {const o=w(t,T.var111-.35,tK);const X=jx(2),Y=JB-Math.ceil(111/6)*JP;tag('2. cüz · 111 ayet',X+118,Y-62,42,o,{line:[X,Y-6]});const o2=w(t,T.c564-.35,tK);const Y2=JB-Math.ceil(564/6)*JP;tag('30. cüz · 564 ayet',jx(30)-330,Y2+48,48,o2,{line:[jx(30)-26,Y2+48],br:'#45b27c'})}
+ for(let q=0;q<37;q++){const o=w(t,tK+.95+q*.028,tS-.05,.3);if(o<=0)continue;g.save();g.translate(kx(q)+5,KB+22);g.rotate(-Math.PI/2.9);txt(V.nm[77+q],0,0,23,o,q%2?'#8fd3ae':'#f3d382','right',700,6);g.restore();txt(String(V.n[77+q]),kx(q),KB-Math.ceil(V.n[77+q]/2)*18-19,20,o*.85,'#fff3cf','center',700,6)}
+ {const o=w(t,T.otuzyedi-.25,tS-.05);txt('37',1240,215,190,o,'#fff3cf','center',800,30,-6);txt('SURE',1445,250,52,o,'#efc55f','center',800,14,8)}
+ // orta
+ {const o=w(t,tS+1.2,tG2);txt('3118 ayet',330,262,86,o,'#fff3cf','center',800,34,-2);txt('3118 ayet',330,690,86,o,'#fff3cf','center',800,34,-2);const o2=w(t,T.s5b+.1,tG2);const X=sx(px[MID]),Y=sy(py[MID]);ping(X,Y,t,o2,'#fff3cf',60,8);
+  const o3=w(t,T.suara-.25,tG2);tag('3118. ayet · Şuarâ 26/186',X-70,Y-104,46,o3,{line:[X,Y-8]})}
+ // ilk inen
+ {const X=sx(px[0]),Y=sy(py[0]),o=w(t,T.s6a+.2,T.basta+.15);ping(X,Y,t,o,'#efc55f',60,9);tag('Haritanın başı · Fâtiha 1/1',X+290,Y+84,42,o,{line:[X+6,Y+6]});
+  const X2=sx(px[ALAK]),Y2=sy(py[ALAK]),o2=w(t,T.burada-.1,T.s7-.2);
+  if(o2>0){g.save();const bh=cl((t-T.burada+.1)/.7)*(1-.36*ease((t-T.s6b_-.2)/.6));const gr=g.createLinearGradient(0,Y2,0,Y2-420);gr.addColorStop(0,'rgba(255,243,207,.75)');gr.addColorStop(1,'rgba(255,243,207,0)');g.globalAlpha=o2;g.globalCompositeOperation='lighter';g.fillStyle=gr;g.beginPath();g.moveTo(X2-17,Y2);g.lineTo(X2+17,Y2);g.lineTo(X2+17+60*bh,Y2-420*bh);g.lineTo(X2-17-60*bh,Y2-420*bh);g.fill();g.restore();ping(X2,Y2,t,o2,'#fff3cf',90,26)}
+  const oa=w(t,T.burada+.35,T.s6b_+.35);tag('Alak 96/1',X2,Y2+92,44,oa);
+  const oc=w(t,T.s6b_+.35,T.s7-.25,.5,.35);if(oc>0){dark(960,305,920,340,oc);g.globalAlpha=oc;g.drawImage(kart,410,128+(1-eo((t-T.s6b_-.35)/.6))*24);g.globalAlpha=1}}
+ // iniş sırası
+ {const o=w(t,sweep0,tM);if(o>0){const p=cl((t-sweep0)/(sweep1-sweep0));let k=0;while(k+1<114&&ordSt[k+1]<=p)k++;if(p>=1)k=113;dark(960,470,520,190,o);txt(String(k+1)+'.',960,418,110,o,'#efc55f','center',800,30,-3);txt(V.nm[ordS[k]],960,520,78,o,'#fff3cf','center',800,30)}}
+ // mekkî medenî
+ {const o=w(t,T.s8+1.0,tG3),o2=w(t,T.medeni-.1,tG3);const a=MX+43*MP,b=MX+86*MP+56+15.5*MP;dark(a,470,430,260,o);txt('86',a,430,230,o,'#fff3cf','center',800,34,-8);txt('MEKKÎ SURE',a,575,48,o,'#8fe0b4','center',800,20,6);dark(b,470,300,260,o2);txt('28',b,430,190,o2,'#fff3cf','center',800,34,-6);txt('MEDENÎ SURE',b,565,40,o2,'#f6d684','center',800,20,4)}
+ // secde
+ {const OF={12:[0,-46],15:[-108,2],16:[0,46],18:[0,46],7:[0,0],95:[-104,4],83:[0,-46],26:[92,2]};SEC.forEach((i,q)=>{const o=w(t,T.s9+.25+q*.13,T.s10a-.2,.3);if(o<=0)return;const X=sx(px[i]),Y=sy(py[i]),s=su[i];const k=back((t-T.s9-.25-q*.13)/.45);g.save();g.translate(X,Y);g.globalAlpha=o;g.shadowColor='#ffe9a8';g.shadowBlur=30;g.fillStyle='#fff3cf';for(let a=0;a<2;a++){g.rotate(Math.PI/4*a);g.fillRect(-11*k,-11*k,22*k,22*k)}g.restore();ping(X,Y,t+q*.17,o*.7,'#efc55f',34,14);
+   let[dx,dy]=OF[s]||[0,q%2?-46:46];const lab=V.nm[s]+' '+ay[i];g.font='800 27px Figtree';const W=g.measureText(lab).width;let xx=X+dx;xx=Math.min(1920-40-W/2,Math.max(40+W/2,xx));txt(lab,xx,Y+dy,27,o,'#fff3cf','center',800,22)})}
+ // altyazı
+ {const z=cl((cz-1.02)*6);if(z>0){const r=g.createLinearGradient(0,820,0,1080);r.addColorStop(0,'rgba(5,24,17,0)');r.addColorStop(.42,'rgba(5,24,17,.88)');r.addColorStop(1,'rgba(5,24,17,.97)');g.globalAlpha=z;g.fillStyle=r;g.fillRect(0,820,1920,260);const r2=g.createLinearGradient(0,0,0,90);r2.addColorStop(0,'rgba(5,24,17,.9)');r2.addColorStop(1,'rgba(5,24,17,0)');g.fillStyle=r2;g.fillRect(0,0,1920,90);g.globalAlpha=1}}
+ for(const[a,b,s]of HEAD)txt(s,960,36,25,w(t,a,b,.4,.3),'#efc55f','center',800,10,4.5);
+ for(const[a,b,L]of CAP){const o=w(t,a,b,.18,.2);if(o>0)txt(L[0],960,975,52,o,'#fffaf0','center',700,16)}
+ // imza
+ {const o=w(t,2.5,tO)*.75;if(o>0){g.save();g.globalAlpha=o;logo(g,74,1026,.42);g.restore();txt('ayethatim.com',104,1027,23,o,'#d9e8dd','left',700,6)}}
+ // kapanış
+ {const K=T.KAP;const o=cl((t-K-.15)/.45);if(o>0){g.save();g.globalAlpha=o;logo(g,LX,LY,LS);g.restore()}const o1=cl((t-K-.1)/.5);if(o1>0){g.save();g.font='800 128px Figtree';g.letterSpacing='-3px';const a=g.measureText('Ayet').width,b=g.measureText('Hatim').width;g.globalAlpha=o1;g.textBaseline='middle';g.shadowColor='rgba(0,0,0,.5)';g.shadowBlur=20;g.fillStyle='#fff3cf';g.fillText('Ayet',960-(a+b)/2,634);g.fillStyle='#45b27c';g.fillText('Hatim',960-(a+b)/2+a,634);g.restore()}
+  txt('Bir ayet de siz okuyun.',960,752,58,cl((t-K-.45)/.4),'#fffaf0','center',700);const o2=cl((t-K-1.5)/.4);if(o2>0){g.save();g.globalAlpha=o2;g.fillStyle='#1f7a4d';g.beginPath();g.roundRect(960-215,812,430,92,46);g.fill();g.restore();txt('ayethatim.com',960,859,46,o2,'#fffaf0','center',700,0)}txt('BİLMEYENLERLE PAYLAŞIN',960,968,29,cl((t-K-2.3)/.4),'#efc55f','center',800,8,4)}
+}
+window.draw=function(t){tiles(t);compose(g,t>tO+1.2?.4:.75);over(t)};
+window.frame=function(t){draw(t);return cv.toDataURL('image/jpeg',.94).slice(23)};
+
+function title2(lines,x,y){g.save();g.textBaseline='alphabetic';for(const[s,fs,col,dy,ls]of lines){g.font=`800 ${fs}px Figtree`;g.letterSpacing=(ls??-fs*.03)+'px';y+=dy;g.shadowColor='rgba(2,14,9,.8)';g.shadowBlur=34;g.shadowOffsetY=6;g.fillStyle=col;g.fillText(s,x,y);g.shadowColor='transparent';g.shadowOffsetY=0;g.fillText(s,x,y)}g.restore()}
+function sig(x,y,fs){g.save();logo(g,x+fs*.62,y-fs*.34,fs*.0135);g.font=`800 ${fs}px Figtree`;g.letterSpacing=(-fs*.02)+'px';g.textBaseline='alphabetic';g.shadowColor='rgba(2,14,9,.9)';g.shadowBlur=24;g.fillStyle='#fff3cf';g.fillText('Ayet',x+fs*1.5,y);const a=g.measureText('Ayet').width;g.fillStyle='#45b27c';g.fillText('Hatim',x+fs*1.5+a,y);g.restore()}
+function sheen(){const r=g.createRadialGradient(960,540,500,960,540,1250);r.addColorStop(0,'rgba(2,14,9,0)');r.addColorStop(1,'rgba(2,14,9,.75)');g.fillStyle=r;g.fillRect(0,0,1920,1080)}
+// A: ışın haritası
+window.coverA=function(){h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,1920,1080);const X0=1275,Y0=600,rr=205,rp=9.6,a0=-60*Math.PI/180;const LO=hex('#2fbf7f'),HI=hex('#ffd25e');
+ for(let i=0;i<N;i++){const s=su[i],k=ay[i]-1,row=Math.floor(k/3),n=V.n[s],ir=Math.min(3,n-row*3),c=k%3-(ir-1)/2,ra=rr+row*rp,aw=ra*DA*.86/3,a=a0+(s+.5)*DA;let q=mix(HI,LO,Math.pow(s/113,.5));if(s%2==0)q=mix(q,DIM,.3);const f=.8+.42*rn2[i];
+  h.fillStyle=`rgb(${Math.min(255,q[0]*f)|0},${Math.min(255,q[1]*f)|0},${Math.min(255,q[2]*f)|0})`;const co=Math.cos(a),si=Math.sin(a);h.setTransform(co,si,-si,co,X0+ra*co-c*aw*si,Y0+ra*si+c*aw*co);h.fillRect(-3.9,-aw*.42,7.8,aw*.84)}h.setTransform(1,0,0,1,0,0);
+ compose(g,.95);const r=g.createLinearGradient(0,0,1000,0);r.addColorStop(0,'rgba(3,18,12,.88)');r.addColorStop(.62,'rgba(3,18,12,.5)');r.addColorStop(1,'rgba(3,18,12,0)');g.fillStyle=r;g.fillRect(0,0,1920,1080);sheen();
+ g.save();g.textAlign='center';g.textBaseline='middle';g.font='800 158px Figtree';g.letterSpacing='-6px';g.fillStyle='#fff3cf';g.fillText('6236',X0-3,Y0-26);g.font='800 54px Figtree';g.letterSpacing='13px';g.fillStyle='#ffd25e';g.fillText('AYET',X0+6,Y0+78);g.restore();
+ title2([["Kur'ân'ın",192,'#fff3cf',0],["haritası",252,'#ffd25e',228]],86,372);title2([["Hepsi tek ekranda",80,'#fffaf0',0,-1.5]],94,742);sig(90,985,66)};
+// B: perspektif harita, ışık huzmesi
+window.coverB=function(){h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,1920,1080);const HY=455,row=74,col=74,z0=1130,off=-560;const pr=(x,z)=>[960+x*1500/z,HY+660*1000/z*1.02];
+ const q4=i=>{const cc=i%C,rw=Math.floor(i/C),z1=z0+(53-rw)*row,z2=z1+row*.84,x1=(cc-C/2+.08)*col+off,x2=x1+col*.84;return[pr(x1,z1),pr(x2,z1),pr(x2,z2),pr(x1,z2)]};
+ for(let i=0;i<N;i++){if(i==ALAK)continue;const p=q4(i);if(p[1][0]<-20||p[0][0]>1940)continue;const rw=Math.floor(i/C);
+  let q=mix(hex('#ffd25e'),hex('#2fbf7f'),Math.pow(rw/53,.45));q=mix(q,DIM2,(su[i]%2?.12:.42)+rn2[i]*.32);h.fillStyle=`rgb(${q[0]|0},${q[1]|0},${q[2]|0})`;h.beginPath();p.forEach((a,k)=>k?h.lineTo(...a):h.moveTo(...a));h.fill()}
+ compose(g,.65);const p=q4(ALAK),mx=(p[0][0]+p[1][0]+p[2][0]+p[3][0])/4,my=(p[0][1]+p[2][1])/2;
+ {const r=g.createLinearGradient(0,0,1150,0);r.addColorStop(0,'rgba(3,18,12,.72)');r.addColorStop(.6,'rgba(3,18,12,.45)');r.addColorStop(1,'rgba(3,18,12,0)');g.fillStyle=r;g.fillRect(0,0,1920,1080)}sheen();
+ g.save();g.globalCompositeOperation='lighter';for(const[wd,b0,al,bl]of[[210,60,.34,46],[95,46,.55,20],[34,34,.8,7]]){g.filter=`blur(${bl}px)`;const r=g.createLinearGradient(0,my,0,my-1050);r.addColorStop(0,`rgba(255,232,160,${al})`);r.addColorStop(.6,`rgba(255,226,140,${al*.42})`);r.addColorStop(1,'rgba(255,226,140,0)');g.fillStyle=r;g.beginPath();g.moveTo(mx-b0,my);g.lineTo(mx+b0,my);g.lineTo(mx+wd,my-1050);g.lineTo(mx-wd,my-1050);g.fill()}g.filter='none';
+ g.translate(mx,my);g.scale(1,.42);const rg=g.createRadialGradient(0,0,0,0,0,460);rg.addColorStop(0,'rgba(255,240,190,.95)');rg.addColorStop(.25,'rgba(255,214,120,.45)');rg.addColorStop(1,'rgba(255,214,120,0)');g.fillStyle=rg;g.fillRect(-460,-460,920,920);g.restore();
+ g.save();g.fillStyle='#fffbe9';g.shadowColor='#ffe08a';g.shadowBlur=50;g.beginPath();p.forEach((a,k)=>k?g.lineTo(...a):g.moveTo(...a));g.fill();g.fill();g.restore();
+ title2([["İlk inen ayet",196,'#fff3cf',0],["nerede?",286,'#ffd25e',250]],86,292);title2([["Kur'ân'ın haritasında arıyoruz",66,'#fffaf0',0,-1]],94,672);sig(90,1000,66)};
+window.shot=n=>{window[n]();return cv.toDataURL('image/png').slice(22)};
+window.ready=Promise.all([document.fonts.load('800 40px Figtree'),document.fonts.load('700 40px Figtree'),kart.decode()]);
+</script></body></html>
