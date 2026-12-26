@@ -10,8 +10,12 @@ subprocess.run(["python3","pad.py",str(END),"pad.wav"],check=True);p=wavfile.rea
 env=np.ones(n)
 if T["til"]:
     a,b=T["til"],T["til"]+19.48;env=1-np.clip((t-(a-1.1))/.95,0,1)*np.clip((b+1.2-t)/1.1,0,1);s=ld("til.wav");put(s*R/act(s),a)
+v=ld("ses_vo.mp3");av=act(v)
+for k_,(b0,b1,at) in T["vo"].items():
+    q=v[int(b0*SR):int(b1*SR)].copy();f=int(.012*SR);f2=int((.06 if k_=="e2" else .012)*SR);q[:f]*=np.linspace(0,1,f);q[-f2:]*=np.linspace(1,0,f2);put(q*R/av,at)
+    env*=1-.55*np.clip((t-at+.3)/.3,0,1)*np.clip((at+b1-b0+.35-t)/.35,0,1)
 env*=1-.45*np.clip((t-T["KAP"]+.3)/.4,0,1)*np.clip((T["KAP"]+3.9-t)/.5,0,1)
-pr=np.sqrt(np.mean(p**2));x+=p*env*(R*10**(-(9 if not T["til"] else 10)/20)/pr)
+pr=np.sqrt(np.mean(p**2));x+=p*env*(R*10**(-8/20)/pr)
 # gece rüzgârı: çok hafif
 rng=np.random.default_rng(4);w=sosfilt(butter(2,[140,520],"band",fs=SR,output="sos"),rng.standard_normal(n));w*=(.6+.4*np.sin(2*np.pi*.11*t+1))*env*np.clip((T["E1"]-t)/1.5,0,1)*np.clip(t/1.2,0,1);x+=w*R*10**(-24/20)/np.sqrt(np.mean(w**2))
 def ch(t0,q,gn=1,d=2.6):
@@ -19,5 +23,9 @@ def ch(t0,q,gn=1,d=2.6):
 ch(T["C1"]+.15,(74,81));ch(T["E0"],(74,78,81,86),1.1,3.4);ch(T["E1"]+.1,(74,81,86),.7)
 k=ld("kapanis.wav");put(k*R/act(k),T["KAP"])
 x*=np.clip((END-t)/1,0,1);x=x/np.abs(x).max()*.8;wavfile.write("mix.wav",SR,(x*32767).astype(np.int16))
-subprocess.run(f"ffmpeg -y -v error -i mix.wav -af loudnorm=I=-14.5:TP=-1.5:LRA=11,aresample=48000,alimiter=limit=0.8:level=false -c:a aac -b:a 192k {O}",shell=True,check=True)
+import re
+def lu(f,extra=""): return float(re.findall(r"I:\s+(-?[\d.]+) LUFS",subprocess.run(f"ffmpeg -hide_banner -nostats -i {f} -af {extra}ebur128=framelog=quiet -f null -",shell=True,capture_output=True,text=True).stderr)[-1])
+g=-14-lu("mix.wav")
+for _ in range(3): g+=-14-lu("mix.wav",f"volume={g}dB,alimiter=limit=0.82:level=false:attack=4:release=80,")
+print("kazanc",round(g,2));subprocess.run(f"ffmpeg -y -v error -i mix.wav -af volume={g}dB,alimiter=limit=0.82:level=false:attack=4:release=80,aresample=48000 -c:a aac -b:a 192k {O}",shell=True,check=True)
 print(subprocess.run(f"ffmpeg -hide_banner -nostats -i {O} -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E '^ +(I|Peak|LRA):'",shell=True,capture_output=True,text=True).stdout)
