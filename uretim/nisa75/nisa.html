@@ -1,0 +1,61 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@font-face{font-family:Figtree;src:url(Figtree.ttf);font-weight:300 900}body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
+<img id="S" src="sehir.jpg" hidden><img id="W" src="pencere.jpg" hidden><img id="l0" src="l0.png" hidden><img id="l1" src="l1.png" hidden><img id="l2" src="l2.png" hidden><img id="l3" src="l3.png" hidden>
+<script>
+const T=__TM__,M=__MEAL__,cv=document.getElementById('c'),g=cv.getContext('2d',{willReadFrequently:true});
+const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=cl(x);return x*x*(3-2*x)},eo=x=>1-Math.pow(1-cl(x),3);
+const w=(t,a,b,fi=.5,fo=.4)=>ease((t-a)/fi)*ease((b-t)/fo);
+const CR='#fff6dd',GO='#f0c661',W_=1080,H_=1920,TAU=Math.PI*2;
+// doku
+const gr=document.createElement('canvas');gr.width=gr.height=512;{const q=gr.getContext('2d'),d=q.createImageData(512,512);let s=11;for(let i=0;i<d.data.length;i+=4){s=(s*16807)%2147483647;const v=s%256;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}q.putImageData(d,0,0)}
+let ST=[];{let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<70;i++)ST.push([R()*1080,R()*860,.8+R()*1.6,R()*6.3,.6+R()*1.6])}
+const fl=t=>.86+.07*Math.sin(t*7.3)+.05*Math.sin(t*12.9+1)+.04*Math.sin(t*3.1+2);
+function foto(im,z,fx,fy,tx,ty,a){if(a<=0)return;g.globalAlpha=a;const w=W_*z,h=H_*z;let x=tx-fx*w,y=ty-fy*h;x=Math.min(0,Math.max(W_-w,x));y=Math.min(0,Math.max(H_-h,y));g.drawImage(im,x,y,w,h);g.globalAlpha=1;return[x,y,w,h]}
+function glow(x,y,r,a,c='255,190,90'){g.save();g.globalCompositeOperation='lighter';const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${c},${a})`);q.addColorStop(.35,`rgba(${c},${a*.35})`);q.addColorStop(1,`rgba(${c},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r);g.restore()}
+function sehir(t,z,a,dawn=0){if(a<=0)return;const wx=.62,wy=.718;const b=foto(S,z,wx,wy,lerp(.62*W_,430,ease((z-1.13)/3)),lerp(.718*H_,1430,ease((z-1.13)/3)),a);
+ const X=b[0]+wx*b[2],Y=b[1]+wy*b[3];g.save();g.globalAlpha=a;for(const s of ST){const q=.35+.65*Math.abs(Math.sin(t*s[4]+s[3]));g.fillStyle=`rgba(225,238,255,${.75*q*(1-dawn)})`;g.beginPath();g.arc(b[0]+s[0]*z,b[1]+s[1]*z,s[2],0,TAU);g.fill()}
+ if(dawn>0){const hx=b[0]+.42*b[2],hy=b[1]+.575*b[3];g.globalAlpha=1;g.globalCompositeOperation='screen';let q=g.createLinearGradient(0,0,0,hy+90);q.addColorStop(0,`rgba(20,44,92,${.55*dawn})`);q.addColorStop(.45,`rgba(84,82,122,${.62*dawn})`);q.addColorStop(.74,`rgba(214,128,98,${.66*dawn})`);q.addColorStop(.9,`rgba(255,186,110,${.62*dawn})`);q.addColorStop(1,'rgba(255,186,110,0)');g.fillStyle=q;g.fillRect(0,0,W_,hy+90);
+  g.save();g.translate(hx,hy);g.scale(1.5,1);q=g.createRadialGradient(0,0,0,0,0,330);q.addColorStop(0,`rgba(255,226,160,${.8*dawn})`);q.addColorStop(.4,`rgba(255,178,104,${.3*dawn})`);q.addColorStop(1,'rgba(255,170,96,0)');g.fillStyle=q;g.fillRect(-340,-340,680,680);g.restore();
+  g.globalCompositeOperation='color-dodge';q=g.createLinearGradient(0,hy-120,0,H_);q.addColorStop(0,'rgba(150,96,60,0)');q.addColorStop(.3,`rgba(150,100,66,${.62*dawn})`);q.addColorStop(1,`rgba(92,74,66,${.5*dawn})`);g.fillStyle=q;g.fillRect(0,hy-120,W_,H_-hy+120)}
+ g.restore();glow(X,Y,(130+60*z)*fl(t),.5*a*fl(t)*(1-.55*dawn));glow(X,Y,46*z,.55*a*fl(t)*(1-.4*dawn),'255,210,120')}
+function pencere(t,z,a,dy=0){if(a<=0)return;const b=foto(W,z,.39,.67,.39*W_,.67*H_+dy,a);const X=b[0]+.377*b[2],Y=b[1]+.755*b[3];glow(X,Y,560*fl(t),.20*a*fl(t));glow(X,Y,90,.5*a*fl(t),'255,214,130')}
+function shade(y0,y1,o,mid){if(o<=0)return;const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,`rgba(4,12,18,0)`);q.addColorStop(.18,`rgba(4,12,18,${o})`);q.addColorStop(.82,`rgba(4,12,18,${o})`);q.addColorStop(1,'rgba(4,12,18,0)');g.fillStyle=q;g.fillRect(0,y0,W_,y1-y0)}
+function tx(s,x,y,fs,o=1,{c=CR,wt=800,ls=0,al='center',sh=26}={}){if(o<=0)return;g.save();g.globalAlpha=o;g.font=`${wt} ${fs}px Figtree`;g.letterSpacing=ls+'px';g.textAlign=al;g.textBaseline='alphabetic';g.shadowColor='rgba(2,8,14,.9)';g.shadowBlur=sh;g.fillStyle=c;g.fillText(s,x,y);g.restore()}
+function lines(L,y,fs,lh,o,opt={}){L.forEach((s,i)=>{const p=Array.isArray(s)?s:[s,opt.c||CR];const e=opt.st===undefined?1:0;tx(p[0],540,y+i*lh,p[2]||fs,o,{...opt,c:p[1]})})}
+// zengin meal: parça parça renkli sarmalama
+function meal(y,fs,lh,o){if(o<=0)return;g.save();g.font=`700 ${fs}px Figtree`;const words=[];for(const[k,c]of[['m0',0],['m1',1],['m2',0]])M[k].split(' ').forEach(s=>words.push([s,c]));const L=[[]];let W=0;const sp=g.measureText(' ').width;for(const q of words){const ww=g.measureText(q[0]).width;if(W+ww>880){L.push([]);W=0}L[L.length-1].push([...q,ww]);W+=ww+sp}
+ g.shadowColor='rgba(2,8,14,.95)';g.shadowBlur=20;g.textBaseline='alphabetic';L.forEach((l,i)=>{const tw=l.reduce((a,q)=>a+q[2]+sp,-sp);let x=540-tw/2;for(const q of l){g.globalAlpha=o*(q[1]?1:.66);g.fillStyle=q[1]?CR:'#d5dde0';g.fillText(q[0],x,y+i*lh);x+=q[2]+sp}});g.restore();return L.length}
+const DROP=new Path2D("M50 37 L59.23 20.01 A10.5 10.5 0 1 0 40.77 20.01Z");
+function logo(x,y,s,f=()=>1){for(let i=0;i<8;i++){g.save();g.translate(x,y);g.scale(s,s);g.rotate(i*Math.PI/4);g.scale(f(i),f(i));g.translate(-50,-50);g.fillStyle=i?'#e7bd55':'#45b27c';g.fill(DROP);g.restore()}g.fillStyle='#e7bd55';g.beginPath();g.arc(x,y,7*s*f(0),0,TAU);g.fill()}
+window.draw=function(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#04121a';g.fillRect(0,0,W_,H_);
+ // --- görüntü
+ const zA=t<T.A1-.9?lerp(1,1.13,t/(T.A1-.9)):lerp(1.13,6.2,Math.pow(cl((t-T.A1+.9)/1.35),2.4));
+ const inB=ease((t-T.A1-.02)/.42);
+ if(t<T.A1+.7)sehir(t,zA,1);
+ if(t>T.A1-.1&&t<T.B1+.9)pencere(t,lerp(1.0,1.07,eo((t-T.A1)/2.2))+.05*cl((t-T.A1)/(T.B1-T.A1)),inB,150);
+ const inC=ease((t-T.B1)/.8);if(inC>0&&t<T.E1+1)sehir(t,1.0+.11*cl((t-T.B1)/(T.E1-T.B1)),inC,ease((t-T.D1+.4)/2.6));
+ if(t>T.D1-.4&&0)0;
+ // --- A kanca
+ {const o=1-ease((t-T.A1+.75)/.4);shade(120,1080,.42*o);tx('NİSÂ SURESİ · 75. AYET',540,330,33,o,{c:GO,ls:6});
+  lines([["Bu ayette anılan",CR],["çocuklardan",CR],["birinin adını",GO],["biliyoruz.",GO]],470,104,116,o,{ls:-3});
+  const o2=o*ease((t-T.once)/.4);tx("Önce ayeti dinleyin." ,540,955,50,T.til?o2:0,{wt:700});tx("Önce ayeti okuyun." ,540,955,50,T.til?0:o2,{wt:700})}
+ // --- B ayet
+ {const o=ease((t-T.A1-.25)/.5)*(1-ease((t-T.B1+.1)/.45));if(o>0){shade(90,1230,.60*o);tx('NİSÂ SURESİ · 4/75',540,250,33,o,{c:GO,ls:6});
+  const Ls=T.L;for(let k=0;k<4;k++){const a=T.til?Math.max(.34,ease((t-Ls[k]+.15)/.35)*(k<3?1-.42*ease((t-Ls[k+1])/.4):1)):1;g.globalAlpha=o*(t<Ls[0]-.1&&T.til?.7:a);g.save();g.shadowColor='rgba(2,8,14,.9)';g.shadowBlur=16;g.drawImage(document.getElementById('l'+k),0,262+k*118);g.restore();g.globalAlpha=1}
+  if(T.til){const p=cl((t-Ls[0])/(T.til1-Ls[0]));g.globalAlpha=o;g.fillStyle='rgba(255,246,221,.20)';g.beginPath();g.roundRect(340,806,400,6,3);g.fill();g.fillStyle=GO;g.beginPath();g.roundRect(340,806,Math.max(6,400*p),6,3);g.fill();g.globalAlpha=1}
+  meal(T.til?880:850,41,54,o*ease((t-T.meal)/.6));
+  if(T.til)tx('Tilavet (ayetin dua bölümü): Mişârî Râşid el-Afâsî',540,1160,27,o*.8,{wt:600,c:'#d5dde0'})}}
+ // --- C bağlam
+ {const o=w(t,T.B1+.35,T.C1,.5,.35);shade(140,1080,.55*o);tx('KİMDİ ONLAR?',540,330,33,o,{c:GO,ls:6});lines(["Müslüman olmuş,","ama Medine'ye hicret","edememişlerdi."],455,76,92,o,{ls:-1.5});const o2=w(t,T.C2,T.C1,.5,.35);lines(["Mekke'de baskı altında","yaşıyorlardı."],785,60,76,o2,{wt:700,c:CR,ls:-.5});tx("Kur'an Yolu Tefsiri, Nisâ 75–76",540,975,28,o2*.85,{wt:600,c:'#d5dde0'})}
+ // --- D çocuk
+ {const o=w(t,T.C1+.15,T.D1,.5,.35);shade(140,1120,.55*o);tx('O ÇOCUKLARDAN BİRİ',540,330,33,o,{c:GO,ls:6});lines([["Abdullah",GO],["b. Abbas",GO]],470,128,130,o,{ls:-4});const o2=w(t,T.D0,T.D1,.5,.35);lines(["“Ben ve annem,","zayıf bırakılanlardandık.”"],770,60,78,o2,{wt:700,ls:-.5});tx("Buhârî, Tefsîr, 4/14",540,945,28,o2*.85,{wt:600,c:'#d5dde0'})}
+ // --- E şafak
+ {const o=w(t,T.D1+.2,T.E1,.5,.4);shade(140,1080,.38*o);lines(["O çocuk büyüdü.","Ona şöyle dediler:"],400,72,90,o,{ls:-1.5});const o2=w(t,T.E0,T.E1,.5,.4);lines([["Kur'ân'ın",GO],["tercümanı.",GO]],660,124,128,o2,{ls:-4});tx("Tercümânü'l-Kur'ân · TDV İslâm Ansiklopedisi",540,875,28,o2*.95,{wt:600,c:'#f3ede0'})}
+ // --- kapanış
+ {const K=T.KAP,o=ease((t-T.E1+.1)/.7);if(o>0){g.globalAlpha=o;const q=g.createLinearGradient(0,0,0,H_);q.addColorStop(0,'#0f3d2b');q.addColorStop(1,'#061d14');g.fillStyle=q;g.fillRect(0,0,W_,H_);g.globalAlpha=1;glow(540,640,620,.12*o,'240,198,97');logo(540,610,3.5,i=>{const x=cl((t-T.E1-.15-i*.06)/.5);return x<=0?0:1+2.2*Math.pow(x-1,3)+1.2*Math.pow(x-1,2)});
+  const o1=ease((t-K)/.4);lines(["Bir ayet de","siz okuyun."],930,104,116,o1,{ls:-3,sh:0});const o2=ease((t-K-1.35)/.4);if(o2>0){g.globalAlpha=o2;g.fillStyle='#1f7a4d';g.beginPath();g.roundRect(540-235,1118,470,104,52);g.fill();g.globalAlpha=1;tx('ayethatim.com',540,1187,50,o2,{wt:700,sh:0})}tx('BİLMEYENLERLE PAYLAŞIN',540,1320,32,ease((t-K-2.2)/.4),{c:GO,ls:6,sh:0})}}
+ // --- film dokusu
+ g.save();g.globalAlpha=.05;g.globalCompositeOperation='overlay';const n=Math.floor(t*15);const ox=-((n*137)%512),oy=-((n*211)%512);for(let y=oy;y<H_;y+=512)for(let x=ox;x<W_;x+=512)g.drawImage(gr,x,y);g.restore();
+};
+window.frame=t=>{draw(t);return cv.toDataURL('image/jpeg',.93).slice(23)};
+window.ready=Promise.all([document.fonts.load('800 40px Figtree'),document.fonts.load('700 40px Figtree'),document.fonts.load('600 40px Figtree'),...[S,W,l0,l1,l2,l3].map(i=>i.decode())]);
+</script></body></html>
