@@ -15,9 +15,9 @@ for k_,(b0,b1,at) in T["vo"].items():
     q=v[int(b0*SR):int(b1*SR)].copy();f=int(.012*SR);f2=int((.06 if k_=="e2" else .012)*SR);q[:f]*=np.linspace(0,1,f);q[-f2:]*=np.linspace(1,0,f2);put(q*R/av,at)
     env*=1-.55*np.clip((t-at+.3)/.3,0,1)*np.clip((at+b1-b0+.35-t)/.35,0,1)
 env*=1-.45*np.clip((t-T["KAP"]+.3)/.4,0,1)*np.clip((T["KAP"]+3.9-t)/.5,0,1)
-pr=np.sqrt(np.mean(p**2));x+=p*env*(R*10**(-8/20)/pr)
+pr=np.sqrt(np.mean(p**2));x+=p*env*(R*10**(-14.5/20)/pr)
 # gece rüzgârı: çok hafif
-rng=np.random.default_rng(4);w=sosfilt(butter(2,[140,520],"band",fs=SR,output="sos"),rng.standard_normal(n));w*=(.6+.4*np.sin(2*np.pi*.11*t+1))*env*np.clip((T["E1"]-t)/1.5,0,1)*np.clip(t/1.2,0,1);x+=w*R*10**(-24/20)/np.sqrt(np.mean(w**2))
+rng=np.random.default_rng(4);w=sosfilt(butter(2,[140,520],"band",fs=SR,output="sos"),rng.standard_normal(n));w*=(.6+.4*np.sin(2*np.pi*.11*t+1))*env*np.clip((T["E1"]-t)/1.5,0,1)*np.clip(t/1.2,0,1);x+=w*R*10**(-29/20)/np.sqrt(np.mean(w**2))
 def ch(t0,q,gn=1,d=2.6):
     m=int(d*SR);u=np.arange(m)/SR;o=sum(np.sin(2*np.pi*440*2**((k-69)/12)*u+j)*np.exp(-u*(2.2+j*.6))*.8**j for j,k in enumerate(q));put(o*np.clip(u/.012,0,1)*R*.22*gn,t0)
 ch(T["C1"]+.15,(74,81));ch(T["E0"],(74,78,81,86),1.1,3.4);ch(T["E1"]+.1,(74,81,86),.7)
