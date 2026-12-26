@@ -18,7 +18,7 @@ async def render(n0,cuts):
         for n,(a,z) in enumerate(zip(cuts[:-1],cuts[1:])):
             tmp,out=f"{D}/{PRE}{n0+n}.tmp.mp4",f"{D}/{PRE}{n0+n}.mp4"
             ff=subprocess.Popen(["ffmpeg","-y","-v","error","-f","image2pipe","-framerate",str(FPS),"-c:v","mjpeg","-i","-","-c:v","libx264","-preset","veryfast","-crf","17","-threads","1","-pix_fmt","yuv420p","-colorspace","bt709","-color_primaries","bt709","-color_trc","bt709","-vf","scale=in_range=pc:out_range=tv:out_color_matrix=bt709","-r",str(FPS),tmp],stdin=subprocess.PIPE)
-            for i in range(round(a*FPS),round(z*FPS)): ff.stdin.write(base64.b64decode(await g.evaluate(f"frame({i/FPS})")))
+            for i in range(round(a*FPS),round(z*FPS)): ff.stdin.write(open(f"{D}/kapak_kare.jpg","rb").read() if i<2 else base64.b64decode(await g.evaluate(f"frame({i/FPS})")))
             ff.stdin.close()
             if ff.wait()==0: os.replace(tmp,out)
             print("scene",n0+n,flush=True)
