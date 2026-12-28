@@ -1,5 +1,5 @@
 <!doctype html><html lang="tr"><head><meta charset="utf-8"><style>@font-face{font-family:Figtree;src:url(Figtree.ttf);font-weight:300 900}body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
-<img id="S" src="ova.jpg" hidden><img id="W" src="yagmur.jpg" hidden><img id="l0" src="l0.png" hidden><img id="l1" src="l1.png" hidden><img id="l2" src="l2.png" hidden><img id="l3" src="l3.png" hidden>
+<img id="S" src="ova.jpg" hidden><img id="W" src="yagmur.jpg" hidden><img id="l0" src="l0.png" hidden><img id="l1" src="l1.png" hidden><img id="l2" src="l2.png" hidden><img id="l3" src="l3.png" hidden><img id="lk" src="lk.png" hidden>
 <script>
 const T=__TM__,M=__MEAL__,cv=document.getElementById('c'),g=cv.getContext('2d',{willReadFrequently:true});
 const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=cl(x);return x*x*(3-2*x)},eo=x=>1-Math.pow(1-cl(x),3);
@@ -21,13 +21,13 @@ const HL=(()=>{const a=M.meal.split(' '),i=a.findIndex((x,k)=>x=="Allah'ın"&&a[
 const DROP=new Path2D("M50 37 L59.23 20.01 A10.5 10.5 0 1 0 40.77 20.01Z");
 function logo(x,y,s,f=()=>1){for(let i=0;i<8;i++){g.save();g.translate(x,y);g.scale(s,s);g.rotate(i*Math.PI/4);g.scale(f(i),f(i));g.translate(-50,-50);g.fillStyle=i?'#e7bd55':'#45b27c';g.fill(DROP);g.restore()}g.fillStyle='#e7bd55';g.beginPath();g.arc(x,y,7*s*f(0),0,TAU);g.fill()}
 window.draw=function(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#0b131c';g.fillRect(0,0,W_,H_);
- const isik=T.til?ease((t-T.L[1])/9):ease((t-T.A1-1)/7),yag=T.til?ease((t-T.L[1]-.2)/11):ease((t-T.A1-1.5)/8);
+ const isik=T.til?ease((t-T.L[1])/9):ease((t-T.A1-.2)/3),yag=T.til?ease((t-T.L[1]-.2)/11):ease((t-T.A1-.5)/3.2);
  const inC=ease((t-T.B1)/.9);
  if(t<T.B1+1)ova(t,1.02+.25*ease(t/(T.A1+2.2))+.05*cl((t-T.A1)/(T.B1-T.A1)),1,isik);
  if(inC>0&&t<T.E1+1)toprak(t,1.0+.13*cl((t-T.B1)/(T.E1-T.B1)),inC);
  if(t<T.B1+1)yagmur(t,yag*(1-inC));if(inC>0&&t<T.E1+1)yagmur(t*.8,inC*.75,150);
  {const o=1-ease((t-T.A1+.35)/.4);shade(150,1060,.40*o);lines([["“Benden geçti",CR],["artık”",CR]],400,136,138,o,{ls:-4.5});lines([["diyenlere",GO],["bir ayet var.",GO]],720,104,114,o,{ls:-3})}
- {const o=ease((t-T.A1-.15)/.5)*(1-ease((t-T.B1+.1)/.45));if(o>0){shade(70,1190,.52*o);tx('ZÜMER SURESİ · 39/53',540,236,33,o,{c:GO,ls:6});const Ls=T.L;
+ {const o=ease((t-T.A1-.15)/.5)*(1-ease((t-T.B1+.1)/.45));if(o>0&&!T.til){shade(100,1060,.50*o);tx('ZÜMER SURESİ · 39/53',540,300,33,o,{c:GO,ls:6});g.save();g.globalAlpha=o;g.shadowColor='rgba(3,8,14,.9)';g.shadowBlur=18;g.drawImage(lk,0,316);g.restore();const o2=o*ease((t-T.A1-.55)/.45);lines([["“…Allah'ın",CR],['rahmetinden',CR],['ümit kesmeyin!…”',GO]],740,112,122,o2,{ls:-4})}else if(o>0){shade(70,1190,.52*o);tx('ZÜMER SURESİ · 39/53',540,236,33,o,{c:GO,ls:6});const Ls=T.L;
   for(let k=0;k<4;k++){const a=T.til?Math.max(.36,ease((t-Ls[k]+.15)/.35)*(k<3?1-.40*ease((t-Ls[k+1])/.4):1)):1;g.globalAlpha=o*(t<Ls[0]-.1&&T.til?.7:a);g.save();g.shadowColor='rgba(3,8,14,.9)';g.shadowBlur=16;g.drawImage(document.getElementById('l'+k),0,246+k*118);g.restore();g.globalAlpha=1}
   if(T.til){const p=cl((t-Ls[0])/(T.til1-Ls[0]));g.globalAlpha=o;g.fillStyle='rgba(255,246,221,.22)';g.beginPath();g.roundRect(340,794,400,6,3);g.fill();g.fillStyle=GO;g.beginPath();g.roundRect(340,794,Math.max(6,400*p),6,3);g.fill();g.globalAlpha=1}
   meal(T.til?880:852,43,60,o*ease((t-T.meal)/.6));if(T.til)tx('Tilavet: Mişârî Râşid el-Afâsî',540,1290,30,o*.95,{wt:700,c:'#fff3dc',sh:34})}}
@@ -39,5 +39,5 @@ window.draw=function(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalComp
  g.save();g.globalAlpha=.045;g.globalCompositeOperation='overlay';const n=Math.floor(t*15);const ox=-((n*137)%512),oy=-((n*211)%512);for(let y=oy;y<H_;y+=512)for(let x=ox;x<W_;x+=512)g.drawImage(gr,x,y);g.restore();
 };
 window.frame=t=>{draw(t);return cv.toDataURL('image/jpeg',.93).slice(23)};
-window.ready=Promise.all([document.fonts.load('800 40px Figtree'),document.fonts.load('700 40px Figtree'),document.fonts.load('600 40px Figtree'),...[S,W,l0,l1,l2,l3].map(i=>i.decode())]);
+window.ready=Promise.all([document.fonts.load('800 40px Figtree'),document.fonts.load('700 40px Figtree'),document.fonts.load('600 40px Figtree'),...[S,W,l0,l1,l2,l3,lk].map(i=>i.decode())]);
 </script></body></html>

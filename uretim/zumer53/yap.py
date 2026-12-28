@@ -36,4 +36,7 @@ blok("window.draw=function(t){","window.frame=",r'''window.draw=function(t){g.se
  g.save();g.globalAlpha=.045;g.globalCompositeOperation='overlay';const n=Math.floor(t*15);const ox=-((n*137)%512),oy=-((n*211)%512);for(let y=oy;y<H_;y+=512)for(let x=ox;x<W_;x+=512)g.drawImage(gr,x,y);g.restore();
 };
 ''')
+r('<img id="l3" src="l3.png" hidden>','<img id="l3" src="l3.png" hidden><img id="lk" src="lk.png" hidden>');r("[S,W,l0,l1,l2,l3]","[S,W,l0,l1,l2,l3,lk]")
+r("const o=ease((t-T.A1-.15)/.5)*(1-ease((t-T.B1+.1)/.45));if(o>0){","const o=ease((t-T.A1-.15)/.5)*(1-ease((t-T.B1+.1)/.45));if(o>0&&!T.til){shade(100,1060,.50*o);tx('ZÜMER SURESİ · 39/53',540,300,33,o,{c:GO,ls:6});g.save();g.globalAlpha=o;g.shadowColor='rgba(3,8,14,.9)';g.shadowBlur=18;g.drawImage(lk,0,316);g.restore();const o2=o*ease((t-T.A1-.55)/.45);lines([[\"“…Allah'ın\",CR],['rahmetinden',CR],['ümit kesmeyin!…”',GO]],740,112,122,o2,{ls:-4})}else if(o>0){")
+r("ease((t-T.A1-1)/7)","ease((t-T.A1-.2)/3)");r("ease((t-T.A1-1.5)/8)","ease((t-T.A1-.5)/3.2)")
 open('zumer.html','w').write(s)
