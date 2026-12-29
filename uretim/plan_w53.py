@@ -275,7 +275,7 @@ Gökyüzüne en son ne zaman uzun uzun baktınız?
 
 39. ayette ayın hilal hâli, kuruyup kıvrılmış eski bir hurma dalına benzetilir.
 
-{C} Bu akşam ayı görebildiniz mi? Yorumlara yazın.
+{C} Ayı en son ne zaman dikkatle izlediniz? Yorumlara yazın.
 {K} Kaydedin.
 
 #ayethatim #kuran #yasin""", """
