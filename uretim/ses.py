@@ -4,10 +4,12 @@ sentezlenir, hazır kayıt kullanılmaz. Her videonun sesi benzer ama farklıdı
 sakinlik ve düzey aynı kalır; ton, akor sırası ve ezgi `tohum`dan (gönderinin tarihi, ör. "2027-01-04-0700") türetilir.
 tohum="onayli-ornek" kullanıcının dinleyip seçtiği örneğin kendisidir (30 Aralık Duhâ).
 
-fon(wav, tohum, doga="sabah"|"gece"|"esinti", sure=9)
+Doğa sesi kartın konusuna göre seçilir (kullanıcı, 29 Aralık): "kus", "ruzgar", "su" (çağlayan dere), "gece" (cırcır böceği).
+
+fon(wav, tohum, doga, sure=9)
 sesli_uret(kart_png, mp4, tohum, doga, sure=9)   karttan sesli Reels (hareket.uret + fon)
 
-Komut satırı: python3 ses.py kart.png cikti.mp4 2027-01-04-0700 [sabah|gece|esinti]"""
+Komut satırı: python3 ses.py kart.png cikti.mp4 2027-01-04-0700 [kus|ruzgar|su|gece]"""
 import os, subprocess, sys, tempfile, zlib
 import numpy as np
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -119,23 +121,56 @@ def _circir(sure):
     return _yanki(x, 1.2, .4)
 
 
+def _ruzgar(sure):
+    """Duyulur, yumuşak rüzgâr: merkezi yavaşça gezinen dar bant gürültü, iki dalga hâlinde."""
+    n = int(sure * SR); t = np.arange(n) / SR; k = []
+    for i in range(2):
+        h = rng.standard_normal(n); f0 = rng.uniform(0, 6)
+        bant = [_suz(_suz(h, "low", b), "high", a, 2) for a, b in ((160, 420), (320, 800), (600, 1500))]
+        bant = [b / b.std() for b in bant]
+        g = .5 + .5 * np.sin(2 * np.pi * t / (sure * .55) + f0 * .15 - 1.2)  # esinti dalgası
+        ince = .5 + .5 * np.sin(2 * np.pi * .43 * t + f0)
+        k.append((bant[0] * .7 + bant[1] * (.25 + .6 * g) + bant[2] * (.04 + .22 * g * ince)) * (.45 + .55 * g))
+    x = np.stack(k, 1); return x / x.std()
+
+
+def _su(sure):
+    """Çağlayan küçük dere: yüzlerce kabarcık sesi ve hafif su hışırtısı."""
+    n = int(sure * SR); t = np.arange(n) / SR; x = np.zeros((n + SR, 2))
+    for m in rng.uniform(0, sure, int(sure * 95)):
+        f = np.exp(rng.uniform(np.log(380), np.log(2600))); d = rng.uniform(.018, .075) * (900 / f) ** .35; tt = np.arange(int(d * 5 * SR)) / SR
+        y = np.sin(2 * np.pi * f * (tt + rng.uniform(.5, 2.5) * tt ** 2)) * np.exp(-tt / d) * np.minimum(1, tt / .002) * rng.uniform(.1, 1) ** 2 * (700 / f) ** .4
+        b = int(m * SR); p = rng.uniform(.1, .9); x[b:b + len(y), 0] += y * (1 - p); x[b:b + len(y), 1] += y * p
+    x = np.stack([_suz(x[:n, k], "high", 260) for k in range(2)], 1); x /= x.std()
+    for i in range(2):
+        h = _suz(_suz(rng.standard_normal(n), "low", 3200), "high", 500)
+        x[:, i] += h / h.std() * .33 * (.8 + .2 * np.sin(2 * np.pi * .31 * t + i * 1.7))
+    x = _yanki(x, .9, .22); return x / x.std()
+
+
 def _uclar(x, gir=.5, cik=1.4):
     n = len(x); g, c = int(gir * SR), int(cik * SR)
     x[:g] *= np.linspace(0, 1, g)[:, None] ** 1.2; x[n - c:] *= np.linspace(1, 0, c)[:, None] ** 1.3
     return x
 
 
-def fon(wav, tohum, doga="sabah", sure=9.0):
+DOGA = ("kus", "ruzgar", "su", "gece")
+
+
+def fon(wav, tohum, doga="kus", sure=9.0):
     global rng
+    assert doga in DOGA, doga
     rng = np.random.default_rng(7 if tohum == "onayli-ornek" else zlib.crc32(tohum.encode()) ^ 7)
     m = _muzik(sure, tohum)
     x = m / m.std() * .1 + _esinti(sure) * .012
-    if doga == "sabah": x += _kus(sure, max(3, int(sure * .7))) * .12
-    if doga == "gece": x += _circir(sure) * .03
+    if doga == "kus": x += _kus(sure, max(3, int(sure * .7))) * .12
+    if doga == "ruzgar": x += _ruzgar(sure) * .042
+    if doga == "su": x += _su(sure) * .042
+    if doga == "gece": x += _circir(sure) * .045
     _yaz(_uclar(x), wav, -19)
 
 
-def sesli_uret(kart, mp4, tohum, doga="sabah", sure=9.0):
+def sesli_uret(kart, mp4, tohum, doga="kus", sure=9.0):
     from hareket import uret
     with tempfile.TemporaryDirectory() as d:
         s, w = os.path.join(d, "s.mp4"), os.path.join(d, "s.wav")
@@ -145,4 +180,4 @@ def sesli_uret(kart, mp4, tohum, doga="sabah", sure=9.0):
 
 
 if __name__ == "__main__":
-    sesli_uret(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "sabah")
+    sesli_uret(sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else "kus")
