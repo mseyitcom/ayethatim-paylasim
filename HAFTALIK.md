@@ -3,7 +3,8 @@
 Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan görselleri ve onları üreten betikleri tutar. Görseller herkese açıktır, çünkü Buffer onları buradaki adreslerden alır (`raw.githubusercontent.com/mseyitcom/ayethatim-paylasim/main/...`).
 
 ## Takvim (Europe/Istanbul, 10 Aralık 2026'da kullanıcıyla kararlaştırıldı)
-- **07:00 · Sabah kartı** (24 Aralık 2026'dan beri; Günün Duası kullanıcının isteğiyle durduruldu: görsel olarak yeterince estetik bulunmadı, etkileşimi düşüktü). Kısa, güçlü bir ayet cümlesi + güçlü tek görsel; akşam kartlarından ayrı renk konsepti. Instagram ve Facebook'ta 7 sn'lik dikey Reels, X'te görsel.
+- **07:00 · Sabah kartı** (24 Aralık 2026'dan beri; Günün Duası kullanıcının isteğiyle durduruldu: görsel olarak yeterince estetik bulunmadı, etkileşimi düşüktü). Kısa, güçlü bir ayet cümlesi + güçlü tek görsel; akşam kartlarından ayrı renk konsepti. Instagram ve Facebook'ta 9 sn'lik, **sesli** dikey Reels, X'te görsel.
+  - Ses (29 Aralık 2026, kullanıcı): sessiz Reels hazırlanmaz. Videoya hafif, sözsüz fon müziği ve doğa sesi gömülür: `uretim/ses.py` → `sesli_uret(kart_png, mp4, tohum, doga)`. Tohum gönderinin tarihidir (ör. "2027-01-04-0700"); böylece her videonun ezgisi farklı, tınısı benzer olur. Doğa sesi sahneye uyar: `sabah` (kuşlar), `gece` (cırcır böceği), `esinti`. **Tilavet kullanılmaz.** Görev komutunda yalnızca hareket.py yazsa da ses.py kullanılır; akşam kartı Reels olursa onda da.
 - **20:30 · dönüşümlü içerik** Instagram ve Facebook'ta; aynı içerik **X'te 13:00**.
 - **Perşembe 20:30:** haftalık site tanıtımı (ör. "Cuma gecesi bir ayet de siz okuyun"; haftada yalnızca bir kez). X'te 13:00.
 - **Cuma:** dönüşümlü içerik **10:30**'da ve cumaya dair (Cuma suresi, Kur'ân'la cuma); X dahil.
@@ -51,7 +52,7 @@ Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan g
 `video` varsa Instagram ve Facebook'a video (reel) gider, X'e `gorsel`. Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği `buffer` alanına yazılır. Çarşamba görevi kimliği boş olan ve onaylanmış gönderileri planlar.
 
 ## Üretim
-- Betikler `uretim/` klasöründedir: `ortak.py` (logo, gren, PNG'ye çevirme), `sabah_28_03.py` (sabah kartı örneği: fotoğraflı ve kâğıt zeminli grafik kartlar), `hareket.py` (kart PNG'sinden 7 sn'lik 1080×1920 Reels), `kartlar_28_03.py` (akşam kartları örneği), `plan_w53.py` (plan dosyası üretimi ve tırnaklı meal denetimi), `gunun_duasi.py` (eski Günün Duası, artık kullanılmıyor), `ayet_gorsel.py` (metafor kartı örneği), `ozel_gun_kandil.py` (kandil görseli). Günlük dosya kalıbı: `gun_2026_12_10.py`.
+- Betikler `uretim/` klasöründedir: `ortak.py` (logo, gren, PNG'ye çevirme), `sabah_28_03.py` (sabah kartı örneği: fotoğraflı ve kâğıt zeminli grafik kartlar), `hareket.py` (kart PNG'sinden 1080×1920 yakınlaşma videosu, tek başına sessizdir), `ses.py` (karttan sesli Reels; hareket.py'yi kendisi çağırır), `kartlar_28_03.py` (akşam kartları örneği), `plan_w53.py` (plan dosyası üretimi ve tırnaklı meal denetimi), `gunun_duasi.py` (eski Günün Duası, artık kullanılmıyor), `ayet_gorsel.py` (metafor kartı örneği), `ozel_gun_kandil.py` (kandil görseli). Günlük dosya kalıbı: `gun_2026_12_10.py`.
 - Yazı tipleri ve kaynak metinler özel `mseyitcom/AyetHatim` deposundan alınır (oturuma `add_repo` ile okuma erişimiyle eklenir) ve bu depoya konmaz:
   - `data/kaynak/font/AmasyaMushaf-Regular.ttf` ve `public/assets/fonts/figtree-800-latin.woff2` → `uretim/fonts/`
   - Arapça: `data/kaynak/abay-quran-diyanet-ist_v2026.4.txt` (genel ayet no, `diyanet-kuran.json` sayılarıyla bulunur)
