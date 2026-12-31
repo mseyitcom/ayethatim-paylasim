@@ -1,12 +1,11 @@
 {
   "hafta": "2027-W01",
   "onay": true,
-  "not": "4–10 Ocak 2027. Pazartesi Miraç Kandili: 09:30 kandil kartı dönüşümlü içeriğin yerine geçer. Aynı gün 13:00'te diğer sohbetin İsrâ 17/1 Reels'i olduğu için kandil kartında Necm 18 kullanıldı. Perşembe 13:00'te 'Salavat hatmi' kaydırmalısı var; 20:30 tanıtımı bu yüzden Zikirmatik. Deneme: salı ve pazar akşam kartları da Instagram/Facebook'ta Reels.",
+  "not": "4–10 Ocak 2027. Pazartesi Miraç Kandili: 09:30 kandil kartı dönüşümlü içeriğin yerine geçer. Aynı gün 13:00'te diğer sohbetin İsrâ 17/1 Reels'i olduğu için kandil kartında Necm 18 kullanıldı. Perşembe 13:00'te 'Salavat hatmi' kaydırmalısı var; 20:30 tanıtımı bu yüzden Zikirmatik. Deneme: salı ve pazar akşam kartları da Instagram/Facebook'ta Reels. X'e günde tek gönderi (kullanıcı, 1 Ocak): 07:00 kartı, 4 Ocak'ta kandil kartı; diğerlerinde x: false.",
   "gonderiler": [
     {
       "tarih": "2027-01-04",
       "saat": "07:00",
-      "saat_x": "07:00",
       "seri": "Sabah kartı (fotoğraflı)",
       "kaynak": "Tâhâ 20/14",
       "gorsel": "2027-01/2027-01-04-0700.png",
@@ -19,8 +18,9 @@
       "buffer": {
         "instagram": null,
         "facebook": null,
-        "x": null
-      }
+        "x": "yok"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-04",
@@ -60,7 +60,6 @@
     {
       "tarih": "2027-01-05",
       "saat": "20:30",
-      "saat_x": "13:00",
       "seri": "Esmâ-i Hüsnâ",
       "kaynak": "Zâriyât 51/58; Ankebût 29/60 (Rezzâk)",
       "gorsel": "2027-01/2027-01-05-2030.png",
@@ -73,8 +72,9 @@
       "buffer": {
         "instagram": null,
         "facebook": null,
-        "x": null
-      }
+        "x": "yok"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-06",
@@ -98,7 +98,6 @@
     {
       "tarih": "2027-01-06",
       "saat": "20:30",
-      "saat_x": "13:00",
       "seri": "İllüstrasyonlu ayet (Kur'ân'da bir misal)",
       "kaynak": "Nûr 24/35",
       "gorsel": "2027-01/2027-01-06-2030.png",
@@ -108,8 +107,9 @@
       "buffer": {
         "instagram": null,
         "facebook": null,
-        "x": null
-      }
+        "x": "yok"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-07",
@@ -133,7 +133,6 @@
     {
       "tarih": "2027-01-07",
       "saat": "20:30",
-      "saat_x": "13:00",
       "seri": "Site tanıtımı",
       "kaynak": "Zikirmatik",
       "gorsel": "2027-01/2027-01-07-2030.png",
@@ -143,8 +142,9 @@
       "buffer": {
         "instagram": null,
         "facebook": null,
-        "x": null
-      }
+        "x": "yok"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-08",
@@ -168,7 +168,6 @@
     {
       "tarih": "2027-01-08",
       "saat": "10:30",
-      "saat_x": "10:30",
       "seri": "Cuma",
       "kaynak": "Ahzâb 33/56",
       "gorsel": "2027-01/2027-01-08-1030.png",
@@ -178,8 +177,9 @@
       "buffer": {
         "instagram": null,
         "facebook": null,
-        "x": null
-      }
+        "x": "yok"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-09",
@@ -204,7 +204,6 @@
       "tarih": "2027-01-09",
       "saat": "20:30",
       "saat_instagram": "13:00",
-      "saat_x": "13:00",
       "seri": "Simgeli liste",
       "kaynak": "Mü'minûn 23/1–11",
       "gorsel": "2027-01/2027-01-09-2030.png",
@@ -214,8 +213,9 @@
       "buffer": {
         "instagram": null,
         "facebook": null,
-        "x": null
-      }
+        "x": "yok"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-10",
@@ -239,7 +239,6 @@
     {
       "tarih": "2027-01-10",
       "saat": "20:30",
-      "saat_x": "13:00",
       "seri": "Bir ayet, bir mola (metafor)",
       "kaynak": "Bakara 2/263",
       "gorsel": "2027-01/2027-01-10-2030.png",
@@ -252,8 +251,9 @@
       "buffer": {
         "instagram": null,
         "facebook": null,
-        "x": null
-      }
+        "x": "yok"
+      },
+      "x": false
     }
   ]
 }

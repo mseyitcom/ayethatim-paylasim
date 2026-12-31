@@ -3,12 +3,13 @@
 Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan görselleri ve onları üreten betikleri tutar. Görseller herkese açıktır, çünkü Buffer onları buradaki adreslerden alır (`raw.githubusercontent.com/mseyitcom/ayethatim-paylasim/main/...`).
 
 ## Takvim (Europe/Istanbul, 10 Aralık 2026'da kullanıcıyla kararlaştırıldı)
+- **X'e günde tek gönderi (kullanıcı, 1 Ocak 2027):** X'e yalnızca 07:00 sabah kartı gider. Kandil ve bayram gününde onun yerine özel gün kartı gider. Diğer gönderilerde plan dosyasına `"x": false` yazılır, `saat_x` ve `metin_x` hazırlanmaz, `buffer.x` = `"yok"` olur ve X'e hiçbir şey planlanmaz. Reels ve videolar da kullanıcı istemedikçe X'e gitmez. Görev komutunda "X'te 13:00" ya da "her kanal için" geçse de bu kurala uyulur.
 - **07:00 · Sabah kartı** (24 Aralık 2026'dan beri; Günün Duası kullanıcının isteğiyle durduruldu: görsel olarak yeterince estetik bulunmadı, etkileşimi düşüktü). Kısa, güçlü bir ayet cümlesi + güçlü tek görsel; akşam kartlarından ayrı renk konsepti. Instagram ve Facebook'ta 9 sn'lik, **sesli** dikey Reels, X'te görsel.
   - Ses (29 Aralık 2026, kullanıcı): sessiz Reels hazırlanmaz. Videoya hafif, sözsüz fon müziği ve doğa sesi gömülür: `uretim/ses.py` → `sesli_uret(kart_png, mp4, tohum, doga)`. Tohum gönderinin tarihidir (ör. "2027-01-04-0700"); böylece her videonun ezgisi farklı, tınısı benzer olur. Doğa sesi kartın konusuna göre seçilir ve hafta içinde çeşitlenir (kullanıcı): `kus` (sabah, ev, bahçe), `ruzgar` (dağ, zaman, yol), `su` (çağlayan dere: rahmet, huzur, cami avlusu), `gece` (cırcır böceği: gece sahneleri). **Tilavet kullanılmaz.** Görev komutunda yalnızca hareket.py yazsa da ses.py kullanılır; akşam kartı Reels olursa onda da.
-- **20:30 · dönüşümlü içerik** Instagram ve Facebook'ta; aynı içerik **X'te 13:00**.
-  - **`saat_instagram` (29 Aralık 2026, kullanıcı onayladı; 2 ve 9 Ocak denemesi):** plan dosyasında bu alan varsa Instagram gönderisi o saatte planlanır; Facebook `saat`, X `saat_x` ile gider. Görev komutunda yalnızca `saat` ve `saat_x` geçse de bu alana uyulur. O iki gün akşam kartı Instagram'da 13:00'te, günün "Fark ettiniz mi?" Reels'i 20:30'dadır; akşama ikisi birden konmaz.
-- **Perşembe 20:30:** haftalık site tanıtımı (ör. "Cuma gecesi bir ayet de siz okuyun"; haftada yalnızca bir kez). X'te 13:00.
-- **Cuma:** dönüşümlü içerik **10:30**'da ve cumaya dair (Cuma suresi, Kur'ân'la cuma); X dahil.
+- **20:30 · dönüşümlü içerik** yalnızca Instagram ve Facebook'ta (1 Ocak 2027'ye kadar X'te 13:00'teydi).
+  - **`saat_instagram` (29 Aralık 2026, kullanıcı onayladı; 2 ve 9 Ocak denemesi):** plan dosyasında bu alan varsa Instagram gönderisi o saatte planlanır; Facebook `saat` ile gider. Görev komutunda yalnızca `saat` geçse de bu alana uyulur. O iki gün akşam kartı Instagram'da 13:00'te, günün "Fark ettiniz mi?" Reels'i 20:30'dadır; akşama ikisi birden konmaz.
+- **Perşembe 20:30:** haftalık site tanıtımı (ör. "Cuma gecesi bir ayet de siz okuyun"; haftada yalnızca bir kez). X'e gitmez.
+- **Cuma:** dönüşümlü içerik **10:30**'da ve cumaya dair (Cuma suresi, Kur'ân'la cuma). X'e gitmez.
 - **Kandil günleri:** kandil görseli **09:30** (insanlar gündüzden paylaşmaya başlıyor); o gün dönüşümlü içerik yerine geçer.
 - Ramazan için ayrı plan önerilir (kullanıcıya sorulur).
 - Kullanıcı (24 Aralık) içerik yapısının da etkileşime göre zamanla düzenlenmesini istedi: pazar hazırlığı her hafta son 2–4 haftanın metriklerine bakar, içerik karışımını ayarlar ve kısa bir notla bildirir.
@@ -51,7 +52,7 @@ Bu depo, Ayet Hatim'in Instagram, Facebook ve X paylaşımlarında kullanılan g
 }
 ```
 
-`video` varsa Instagram ve Facebook'a video (reel) gider, X'e `gorsel`. İsteğe bağlı `saat_instagram` yalnızca Instagram'ın saatini değiştirir. Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği `buffer` alanına yazılır. Çarşamba görevi kimliği boş olan ve onaylanmış gönderileri planlar.
+`video` varsa Instagram ve Facebook'a video (reel) gider, X'e `gorsel`. İsteğe bağlı `saat_instagram` yalnızca Instagram'ın saatini değiştirir. `"x": false` olan gönderi X'e gitmez. Onaydan sonra `onay: true` yapılır. Her planlanan gönderinin Buffer kimliği `buffer` alanına yazılır. Çarşamba görevi kimliği boş olan ve onaylanmış gönderileri planlar.
 
 ## Üretim
 - Betikler `uretim/` klasöründedir: `ortak.py` (logo, gren, PNG'ye çevirme), `sabah_28_03.py` (sabah kartı örneği: fotoğraflı ve kâğıt zeminli grafik kartlar), `hareket.py` (kart PNG'sinden 1080×1920 yakınlaşma videosu, tek başına sessizdir), `ses.py` (karttan sesli Reels; hareket.py'yi kendisi çağırır), `kartlar_28_03.py` (akşam kartları örneği), `plan_w53.py` (plan dosyası üretimi ve tırnaklı meal denetimi), `gunun_duasi.py` (eski Günün Duası, artık kullanılmıyor), `ayet_gorsel.py` (metafor kartı örneği), `ozel_gun_kandil.py` (kandil görseli). Günlük dosya kalıbı: `gun_2026_12_10.py`.

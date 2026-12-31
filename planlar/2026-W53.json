@@ -165,7 +165,6 @@
     {
       "tarih": "2027-01-01",
       "saat": "10:30",
-      "saat_x": "10:30",
       "seri": "Cuma",
       "kaynak": "Cuma 62/11",
       "gorsel": "2027-01/2027-01-01-1030.png",
@@ -175,8 +174,9 @@
       "buffer": {
         "instagram": "6b316aadbecfa982019a3e2a",
         "facebook": "6b316aae7b4f623d92942ee5",
-        "x": "6b316aae7b4f623d92942ee7"
-      }
+        "x": "yok (1 Ocak'ta silindi)"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-02",
@@ -201,7 +201,6 @@
       "tarih": "2027-01-02",
       "saat": "20:30",
       "saat_instagram": "13:00",
-      "saat_x": "13:00",
       "seri": "İllüstrasyonlu ayet",
       "kaynak": "Yâsîn 36/38–40",
       "gorsel": "2027-01/2027-01-02-2030.png",
@@ -211,8 +210,9 @@
       "buffer": {
         "instagram": "6b3560a86fcef7f14c258de3",
         "facebook": "6b3560a96fcef7f14c258de4",
-        "x": "6b3560a9066df54c82ae5a84"
-      }
+        "x": "yok (1 Ocak'ta silindi)"
+      },
+      "x": false
     },
     {
       "tarih": "2027-01-03",
@@ -236,7 +236,6 @@
     {
       "tarih": "2027-01-03",
       "saat": "20:30",
-      "saat_x": "13:00",
       "seri": "Esmâ-i Hüsnâ",
       "kaynak": "Nûh 71/10–12 (Gaffâr)",
       "gorsel": "2027-01/2027-01-03-2030.png",
@@ -246,8 +245,9 @@
       "buffer": {
         "instagram": "6b3560c62d966fc1e3cb5a12",
         "facebook": "6b3560c72d966fc1e3cb5a15",
-        "x": "6b3560c7897ea29066af1807"
-      }
+        "x": "yok (1 Ocak'ta silindi)"
+      },
+      "x": false
     }
   ]
 }
