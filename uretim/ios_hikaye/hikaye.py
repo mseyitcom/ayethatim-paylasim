@@ -23,15 +23,21 @@ def cicek(cx, cy, r, renk, sen, op):
         s += f'<path d="{DAMLA}" transform="rotate({a} 50 50)" fill="{sen if a==0 else renk}"/>'
     return s + '</g>'
 
-S = 0.6            # ekran görüntüsünün ölçeği
+def android(renk):
+    return (f'<div class="o" style="top:1626px;height:44px;display:flex;justify-content:center;align-items:center;gap:14px;'
+            f'font-size:34px;font-weight:600;color:{renk}"><svg width="34" height="34" viewBox="0 0 24 24" fill="{renk}"><path fill-rule="evenodd" '
+            f'd="M8 1h8a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V4a3 3 0 0 1 3-3zm-.8 3.8v12.4h9.6V4.8zM12 18.7a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z"/></svg>'
+            f'<span>Android uygulaması yakında</span></div>')
+
+S = 0.57            # ekran görüntüsünün ölçeği
 W = 1076 * S; TX = (1080 - W) / 2; TY = 566
 
 A = f'''<style>{FONT}
 body{{background:radial-gradient(1000px 1000px at 540px 860px,#2c9160 0%,#19663f 45%,#0e4029 80%,#0a3020 100%)}}
-.tel{{position:absolute;left:{TX}px;top:{TY}px;width:{W}px;height:830px;
-  -webkit-mask-image:linear-gradient(#000 0 86%,transparent 99.5%);mask-image:linear-gradient(#000 0 86%,transparent 99.5%)}}
+.tel{{position:absolute;left:{TX}px;top:{TY}px;width:{W}px;height:782px;
+  -webkit-mask-image:linear-gradient(#000 0 87%,transparent 99.5%);mask-image:linear-gradient(#000 0 87%,transparent 99.5%)}}
 .tel .c{{position:absolute;inset:0;border-radius:{128*S}px {128*S}px 0 0;background:url(ekran.png) 0 0/{W}px auto no-repeat;overflow:hidden}}
-.golge{{position:absolute;left:{TX}px;top:{TY}px;width:{W}px;height:760px;border-radius:80px 80px 0 0;box-shadow:0 0 130px 20px rgba(190,240,210,.28),0 20px 60px rgba(0,0,0,.35)}}
+.golge{{position:absolute;left:{TX}px;top:{TY}px;width:{W}px;height:700px;border-radius:74px 74px 0 0;box-shadow:0 0 130px 20px rgba(190,240,210,.28),0 20px 60px rgba(0,0,0,.35)}}
 /* Mağaza görselinde "2. Ortak Hatim" yazıyor; bugün 3. hatim sürüyor */
 .hap{{position:absolute;left:{394*S}px;top:{362*S}px;width:{288*S}px;height:{50*S}px;background:#fffdf6;border-radius:30px;
   font:400 {36*S}px/{50*S}px Inter;letter-spacing:.022em;color:#6f5103;text-align:center}}
@@ -40,22 +46,23 @@ body{{background:radial-gradient(1000px 1000px at 540px 860px,#2c9160 0%,#19663f
 <div class="o baslik" style="top:262px;font-size:118px;color:#fbf7ec">Hatim artık<br><span style="color:#efcf7d">cebinizde</span></div>
 <div class="golge"></div>
 <div class="tel"><div class="c"></div><div class="hap">3. Ortak Hatim</div></div>
-<div class="o" style="top:1408px;font-size:42px;font-weight:600;color:#fbf7ec">Ayet Hatim iPhone uygulaması yayında</div>
-<div class="o" style="top:1468px;font-size:34px;font-weight:500;color:#efcf7d">Ücretsiz&ensp;·&ensp;Üyelik yok&ensp;·&ensp;Reklam yok</div>
-<div class="o" style="top:1546px;display:flex;justify-content:center;gap:34px;height:108px">
+<div class="o" style="top:1360px;font-size:42px;font-weight:600;color:#fbf7ec">Ayet Hatim iPhone uygulaması yayında</div>
+<div class="o" style="top:1419px;font-size:34px;font-weight:500;color:#efcf7d">Ücretsiz&ensp;·&ensp;Üyelik yok&ensp;·&ensp;Reklam yok</div>
+<div class="o" style="top:1492px;display:flex;justify-content:center;gap:34px;height:108px">
 <img src="simge.png" style="height:108px;border-radius:25px;box-shadow:0 0 0 2px rgba(255,255,255,.28)"><img src="app-store.svg" style="height:108px"></div>
+{android("#fbf7ec")}
 '''
 
 # B: boş ana ekran karoları arasında tek simge
-kare, ara, sol, ust = 152, 72, 128, 662
+kare, ara, sol, ust = 144, 76, 138, 650
 karolar = ''
 for r in range(4):
     for c in range(4):
-        x = sol + c*(kare+ara); y = ust + r*222
+        x = sol + c*(kare+ara); y = ust + r*212
         if (r, c) == (1, 2):
-            karolar += (f'<img src="simge.png" style="position:absolute;left:{x-19}px;top:{y-27}px;width:190px;height:190px;border-radius:43px;'
+            karolar += (f'<img src="simge.png" style="position:absolute;left:{x-18}px;top:{y-28}px;width:180px;height:180px;border-radius:41px;'
                         f'box-shadow:0 26px 54px rgba(19,77,49,.42),0 0 0 11px rgba(255,255,255,.8),0 0 90px 40px rgba(233,199,107,.55)">'
-                        f'<div style="position:absolute;left:{x-89}px;top:{y+172}px;width:330px;text-align:center;font-size:33px;font-weight:700;color:#2b2110">Ayet Hatim</div>')
+                        f'<div style="position:absolute;left:{x-93}px;top:{y+162}px;width:330px;text-align:center;font-size:31px;font-weight:700;color:#2b2110">Ayet Hatim</div>')
         else:
             uz = [84, 104, 70, 96][(r*3+c) % 4]
             d = ((r-1)**2 + (c-2)**2) ** .5
@@ -70,7 +77,8 @@ body{{background:radial-gradient(1000px 1000px at 650px 1010px,#fffdf6 0%,#fbf7e
 <div class="o" style="top:506px;font-size:42px;font-weight:600;color:#6f5103">Ayet Hatim iPhone uygulaması yayında</div>
 <div class="o" style="top:566px;font-size:34px;font-weight:500;color:#1f7a4d">Ücretsiz&ensp;·&ensp;Üyelik yok&ensp;·&ensp;Reklam yok</div>
 {karolar}
-<img class="rozet" src="app-store.svg" style="top:1546px;height:108px">
+<img class="rozet" src="app-store.svg" style="top:1492px;height:108px">
+{android("#6f5103")}
 '''
 
 async def main():
