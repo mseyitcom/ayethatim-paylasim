@@ -12,7 +12,7 @@ def koy(y,at,g=1,p=.5,h=None):
     k=min(len(y),n-b); h[b:b+k,0]+=y[:k]*g*(1-p)*1.4; h[b:b+k,1]+=y[:k]*g*p*1.4
 w=lambda a,b,fi,fo: np.clip((t-a)/fi,0,1)*np.clip((b-t)/fo,0,1)
 # akorlar: 3 sn'de bir (80 vuruş/dk)
-D,BM,G,A=ses.D,ses.BM,ses.G,ses.A; SES="vo" in T
+D,BM,G,A=ses.D,ses.BM,ses.G,ses.A; SES="vo" in T; KSES=T.get("kapanis_ses",False)   # kapanış cümlesi yalnızca istenirse
 SR3=[BM,G,BM,A,BM,G,D,A,G,D,G,D,D]
 en=.5+.5*w(T["ML"]-.2,T["A0"]+.6,.5,1.6)
 for i in range(int(END//3)+1):
@@ -36,6 +36,7 @@ for q in range(int(END/.375)):
     else: continue
     koy(ses._nota(f,1.6,1)*np.exp(-np.arange(int(1.6*SR))/SR*1.5),m,g*rng.uniform(.8,1),.3+.4*(q%2))
 ez=[(5.75,587.33),(8.15,493.88),(10.1,587.33),(13.75,659.26),(16.65,987.77),(17.1,880.0),(19.4,739.99),(20.0,880.0),(20.75,1108.73),(21.4,880.0),(24.4,783.99),(25.1,659.26),(32.6,783.99),(33.1,880.0),(33.8,739.99)]
+if not KSES: ez+=[(T["KAP"]+.9,880.0),(T["KAP"]+1.65,739.99),(T["KAP"]+2.4,587.33)]
 for m,f in ez: koy(ses._nota(f*C,3.2,1),m,.18 if m>T["ML"] else .12,rng.uniform(.4,.6))
 def can(f,s=2.2): u=np.arange(int(s*SR))/SR; return sum(a*np.sin(2*np.pi*f*C*h*u)*np.exp(-u*(2+h)) for h,a in ((1,1),(2.01,.45),(3.0,.2)))*np.minimum(1,u/.004)
 def marimba(f,s=.7): u=np.arange(int(s*SR))/SR; return (np.sin(2*np.pi*f*C*u)*np.exp(-u*7)+.35*np.sin(2*np.pi*f*C*3.95*u)*np.exp(-u*24))*np.minimum(1,u/.002)
@@ -56,7 +57,7 @@ if SES:
     # söz öne: müzik konuşurken kısılır, aralarda açılır
     ld=lambda f: np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",f,"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True).stdout,np.float32).astype(float)
     act=lambda s: np.sqrt(np.mean(s[np.abs(s)>.02]**2)); R=.12; vo=np.zeros(n); duck=np.ones(n)
-    v=ld("ses_vo.mp3"); av=act(v); kp=ld("kapanis.wav"); L=[(v[int(b0*SR):int(b1*SR)]*R/av,at) for b0,b1,at in T["vo"].values()]+[(kp*R/act(kp),T["KAP"]+.1)]
+    v=ld("ses_vo.mp3"); av=act(v); kp=ld("kapanis.wav"); L=[(v[int(b0*SR):int(b1*SR)]*R/av,at) for b0,b1,at in T["vo"].values()]+([(kp*R/act(kp),T["KAP"]+.1)] if KSES else [])
     for s,at in L:
         s=s.copy(); f=int(.012*SR); s[:f]*=np.linspace(0,1,f); s[-3*f:]*=np.linspace(1,0,3*f); i=int(at*SR); s=s[:n-i]; vo[i:i+len(s)]+=s
         duck=np.minimum(duck,1-.62*np.clip((t-at+.28)/.28,0,1)*np.clip((at+len(s)/SR+.32-t)/.32,0,1))
