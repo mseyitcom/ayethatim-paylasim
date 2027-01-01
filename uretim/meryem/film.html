@@ -1,0 +1,149 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><style>
+@font-face{font-family:Figtree;src:url(Figtree.ttf);font-weight:300 900}
+@font-face{font-family:Lora;src:url(Lora.ttf);font-weight:400 700}
+body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas><img id="ad" src="ar_ad.png" style="display:none"><img id="ay" src="ar_ay.png" style="display:none">
+<script>
+const T=__TM__,cv=document.getElementById('c');let g=cv.getContext('2d',{willReadFrequently:true});const TAU=Math.PI*2;
+const cl=x=>Math.max(0,Math.min(1,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2},eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);return 1+2.4*Math.pow(x-1,3)+1.4*Math.pow(x-1,2)};
+const w=(t,a,b,fi=.35,fo=.3)=>cl((t-a)/fi)*cl((b-t)/fo);
+const CR='#fff3cf',GO='#f2c766',GR='#52c48b',SO='#b4cdbd',KI='#f08a6a';
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)),mix=(a,b,k)=>{a=hx(a);b=hx(b);return`rgb(${a.map((v,i)=>Math.round(lerp(v,b[i],k))).join()})`};
+let rs=17;const R=()=>{rs=(rs*9301+49297)%233280;return rs/233280};
+const YIL=[...Array(120)].map(()=>({x:R()*1500-210,y:R()*640,r:.8+R()*2,p:R()*6})),DU=[...Array(54)].map(()=>({x:R()*1080,y:R()*1920,r:1+R()*2.3,v:9+R()*18,p:R()*6}));
+function txt(s,x,y,fs,o=1,{col=CR,al='center',wt=800,ls=0,f='Figtree',sh=18}={}){if(o<=0)return 0;g.save();g.globalAlpha*=o;g.font=`${wt} ${fs}px ${f}`;g.letterSpacing=ls+'px';g.textAlign=al;g.textBaseline='middle';g.shadowColor='rgba(2,12,10,.85)';g.shadowBlur=sh;g.fillStyle=col;g.fillText(s,x,y);const m=g.measureText(s).width;g.restore();return m}
+function duo(p,x,y,fs,o,opt={}){if(o<=0)return;g.save();g.font=`${opt.wt||800} ${fs}px ${opt.f||'Figtree'}`;g.letterSpacing=(opt.ls||0)+'px';const W=p.map(q=>g.measureText(q[0]).width);let X=x-W.reduce((a,b)=>a+b)/2;g.restore();p.forEach((q,i)=>{txt(q[0],X,y,fs,o,{...opt,col:q[1]||CR,al:'left'});X+=W[i]})}
+const rise=(t,a)=>(1-eo((t-a)/.5))*26;
+function isik(x,y,r,col,o){if(o<=0)return;const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${col},${o})`);q.addColorStop(.35,`rgba(${col},${o*.42})`);q.addColorStop(1,`rgba(${col},0)`);g.fillStyle=q;g.fillRect(x-r,y-r,2*r,2*r)}
+// ---- zemin: gece göğü
+const gok=document.createElement('canvas');gok.width=1080;gok.height=1920;{const q=gok.getContext('2d');const r=q.createLinearGradient(0,0,0,1920);r.addColorStop(0,'#06151d');r.addColorStop(.35,'#0c2c33');r.addColorStop(.62,'#10413b');r.addColorStop(1,'#04120f');q.fillStyle=r;q.fillRect(0,0,1080,1920);const im=q.getImageData(0,0,1080,1920),d=im.data;let s=5;for(let i=0;i<d.length;i+=4){s=(s*16807)%2147483647;const n=(s/2147483647-.5)*5;d[i]+=n;d[i+1]+=n;d[i+2]+=n}q.putImageData(im,0,0)}
+// ---- revak (kemer dizisi) bir kez çizilir
+const AR=960,BW=600,SY=1010,TY=640,BY=1590; // aralık, açıklık, üzengi, tepe, taban
+function kemer(c,d=0){const b=BW/2+d,t=TY-d*1.25;c.beginPath();c.moveTo(-b,BY);c.lineTo(-b,SY);c.bezierCurveTo(-b,SY-205-d*.4,-b*.42,t+92,0,t);c.bezierCurveTo(b*.42,t+92,b,SY-205-d*.4,b,SY);c.lineTo(b,BY);c.closePath()}
+const DV=document.createElement('canvas');DV.width=AR;DV.height=1400;const DY=540;{const q=DV.getContext('2d');q.translate(AR/2,-DY);
+ // taş duvar
+ let r=q.createLinearGradient(0,DY,0,BY);r.addColorStop(0,'#2b6a5b');r.addColorStop(.35,'#1f5548');r.addColorStop(1,'#123a31');q.fillStyle=r;q.fillRect(-AR/2,DY+34,AR,BY-DY-34);
+ // mazgal
+ q.fillStyle='#2b6a5b';for(let i=0;i<8;i++){const x=-AR/2+i*120+60;q.beginPath();q.moveTo(x-38,DY+36);q.lineTo(x-38,DY+16);q.lineTo(x,DY-6);q.lineTo(x+38,DY+16);q.lineTo(x+38,DY+36);q.fill()}
+ // taş derzleri
+ q.strokeStyle='rgba(4,24,20,.30)';q.lineWidth=2;for(let y=DY+96,k=0;y<BY;y+=58,k++){q.beginPath();q.moveTo(-AR/2,y);q.lineTo(AR/2,y);q.stroke();for(let x=-AR/2+(k%2?40:120);x<AR/2;x+=160){q.beginPath();q.moveTo(x,y);q.lineTo(x,y+58);q.stroke()}}
+ let s=9;for(let i=0;i<2600;i++){s=(s*16807)%2147483647;const x=(s%AR)-AR/2,y=DY+34+(s>>9)%(BY-DY-34);q.fillStyle=i%2?'rgba(255,255,255,.035)':'rgba(0,0,0,.06)';q.fillRect(x,y,2+i%4,2+i%3)}
+ // üst kuşak: sekiz köşeli yıldızlar
+ q.fillStyle='rgba(6,30,25,.55)';q.fillRect(-AR/2,DY+34,AR,52);q.strokeStyle='rgba(242,199,102,.55)';q.lineWidth=2.5;for(const y of[DY+36,DY+84]){q.beginPath();q.moveTo(-AR/2,y);q.lineTo(AR/2,y);q.stroke()}
+ for(let i=0;i<16;i++){q.save();q.translate(-AR/2+i*60+30,DY+60);q.fillStyle='rgba(242,199,102,.62)';for(const a of[0,Math.PI/4]){q.save();q.rotate(a);q.fillRect(-9,-9,18,18);q.restore()}q.fillStyle='#12392f';q.beginPath();q.arc(0,0,5,0,TAU);q.fill();q.restore()}
+ // kemer çerçeveleri: almaşık taşlar
+ q.save();kemer(q,64);q.clip();kemer(q,64);q.fillStyle='#173f36';q.fill();
+ for(let i=0;i<34;i++){const a=-Math.PI+i/34*Math.PI;q.fillStyle=i%2?'#b99a63':'#8c4a3a';q.beginPath();q.moveTo(0,SY-20);q.arc(0,SY-20,620,a,a+Math.PI/34+.002);q.fill()}
+ for(let y=SY-20,i=0;y<BY;y+=58,i++){q.fillStyle=i%2?'#b99a63':'#8c4a3a';q.fillRect(-BW/2-64,y,BW+128,58)}
+ const sh=q.createLinearGradient(0,TY-80,0,BY);sh.addColorStop(0,'rgba(5,22,18,.25)');sh.addColorStop(1,'rgba(5,22,18,.66)');q.fillStyle=sh;q.fillRect(-500,TY-100,1000,1100);q.restore();
+ q.lineWidth=7;q.strokeStyle='#d9b25c';kemer(q,64);q.stroke();q.lineWidth=5;kemer(q,8);q.stroke();q.lineWidth=2;q.strokeStyle='rgba(4,20,16,.7)';kemer(q,70);q.stroke();
+ // açıklık (içi kesilir)
+ q.globalCompositeOperation='destination-out';q.fillStyle='#000';kemer(q,0);q.fill();q.globalCompositeOperation='source-over';
+ // yarım sütunlar iki kenarda
+ for(const e of[-1,1]){const x=e*AR/2;const cg=q.createLinearGradient(x-44,0,x+44,0);cg.addColorStop(0,'#123a31');cg.addColorStop(.32,'#5f9a86');cg.addColorStop(.5,'#84bba6');cg.addColorStop(.75,'#3c7766');cg.addColorStop(1,'#0e3029');q.fillStyle=cg;q.fillRect(x-36,SY+20,72,BY-SY-70);
+  q.beginPath();q.moveTo(x-36,SY+20);q.lineTo(x-62,SY-46);q.lineTo(x+62,SY-46);q.lineTo(x+36,SY+20);q.fill();q.fillRect(x-70,SY-64,140,20);q.fillRect(x-56,BY-50,112,22);q.fillRect(x-68,BY-28,136,28);
+  q.fillStyle='#d9b25c';q.fillRect(x-38,SY+16,76,7);q.fillRect(x-70,SY-48,140,5);q.fillRect(x-56,BY-53,112,5)}
+}
+// ---- kandil
+function kandil(x,y,s,L,t,zin=0){g.save();g.translate(x,y);g.rotate(Math.sin(t*1.1+x*.01)*.018);if(zin){g.strokeStyle=mix('#5b6b55','#e3bd68',.3+.7*L);g.lineWidth=2.6;g.beginPath();g.moveTo(0,-zin);g.lineTo(0,-62*s);g.stroke()}
+ if(L>0){const f=.94+.06*Math.sin(t*9+x)+.03*Math.sin(t*23+x);g.globalCompositeOperation='lighter';isik(0,6*s,(zin?230:170)*s*(.7+.3*L),'255,186,88',(zin?.62:.30)*L*f);g.globalCompositeOperation='source-over'}
+ g.scale(s,s);g.strokeStyle=mix('#56695c','#e9c573',L);g.lineWidth=2.5;for(const e of[-1,0,1]){g.beginPath();g.moveTo(0,-62);g.lineTo(e*26,-26);g.stroke()}
+ const q=g.createLinearGradient(-36,0,36,0);const a=mix('#1c4238','#f6b64e',L),b=mix('#34665a','#fff0bd',L);q.addColorStop(0,a);q.addColorStop(.45,b);q.addColorStop(1,a);g.fillStyle=q;
+ g.beginPath();g.moveTo(-27,-28);g.lineTo(27,-28);g.lineTo(17,-10);g.bezierCurveTo(44,4,40,40,0,48);g.bezierCurveTo(-40,40,-44,4,-17,-10);g.closePath();g.fill();g.strokeStyle=mix('#4d7264','#ffe7a6',L);g.lineWidth=2.5;g.stroke();
+ g.beginPath();g.moveTo(-31,16);g.lineTo(31,16);g.stroke();g.fillStyle=mix('#4d7264','#ffe7a6',L);g.beginPath();g.arc(0,54,5,0,TAU);g.fill();g.restore()}
+// ---- kamera
+const KA=[[-1,0,1],[T.P1,1,1],[T.P2,2,1],[T.P3,3,1],[T.X,2,.375],[T.M,4,1]];
+let OV=null;
+function kam(t){if(OV)return OV.cam;let p=[0,1];for(let i=1;i<KA.length;i++){const[a,x,z]=KA[i];const dr=i<4?.85:i==4?1.15:1.25;const k=ease((t-a+.12)/dr);p=[lerp(p[0],x,k),lerp(p[1],z,k)]}return p}
+// kemerlerin ışığı: 1–3 kamera gelince yanar, "adı geçmez" damgasıyla kısılır; 4 tam yanar
+const GL=[0,T.P1+.45,T.P2+.45,T.P3+.45],DM=T.DM;
+const isikL=(i,t)=>OV?(OV.L[i]||0):i<=0?.10:i<4?.10+.55*eo((t-GL[i])/.5)*(1-.72*cl((t-DM[i])/.4)):i==4?.04+.96*eo((t-T.ML)/.9):0;
+const KIM=[null,['Hz. Havva','“Sen ve eşin…”','Bakara, 35',58],['Hz. Âsiye','“…Firavun’un karısını…”','Tahrîm, 11',47],['Belkıs','“…bir kadınla karşılaştım.”','Neml, 23',43]];
+function revak(t){const o=cl((T.C+.35-t)/.5);if(o<=0)return;const[cx,z]=kam(t);g.save();g.globalAlpha=o;
+ const zz=z*(1+.9*ease((t-T.C+.35)/.8));const PY=lerp(1180,1000,cl((z-.375)/.625));
+ // yıldızlar paralaks
+ for(const s of YIL){g.globalAlpha=o*(.35+.45*(1+Math.sin(t*1.6+s.p))/2);g.fillStyle='#fff3cf';g.beginPath();g.arc(((s.x-cx*120)%1500+1500)%1500-210,s.y,s.r,0,TAU);g.fill()}g.globalAlpha=o;
+ g.translate(540,lerp(1150,1064,cl((z-.375)/.625))+(OV&&OV.dy||0));g.scale(zz,zz);g.translate(-cx*AR,-PY);
+ for(let i=-2;i<=6;i++){const X=i*AR;if(Math.abs(X-cx*AR)*zz>540+AR*zz*.6)continue;const L=Math.max(0,isikL(i,t));g.save();g.translate(X,0);
+  // iç mekân
+  g.save();kemer(g,4);g.clip();const q=g.createLinearGradient(0,TY,0,BY);q.addColorStop(0,mix('#05130f','#3b2c12',L));q.addColorStop(.55,mix('#071c16','#6a4a1c',L));q.addColorStop(1,mix('#04110e','#2c2410',L));g.fillStyle=q;g.fillRect(-320,TY-10,640,960);
+  // içte ikinci, küçük kemer (derinlik)
+  g.save();g.translate(0,BY);g.scale(.72,.78);g.translate(0,-BY);kemer(g,0);g.fillStyle=mix('#030c0a','#1d1a0e',L);g.globalAlpha*=.75;g.fill();g.lineWidth=5;g.strokeStyle=mix('#12352c','#d9a84c',L);g.stroke();g.restore();
+  g.globalCompositeOperation='lighter';isik(0,830,620,'255,176,74',.50*L);
+  // ışık huzmeleri
+  if(i==4&&L>.1){g.save();g.translate(0,800);for(let k=0;k<14;k++){const a=k/14*TAU+t*.05;g.fillStyle=`rgba(255,214,130,${.055*L*(1+.4*Math.sin(t*1.3+k*2))})`;g.beginPath();g.moveTo(0,0);g.lineTo(Math.cos(a-.07)*900,Math.sin(a-.07)*900);g.lineTo(Math.cos(a+.07)*900,Math.sin(a+.07)*900);g.fill()}g.restore()}
+  g.globalCompositeOperation='source-over';kandil(0,790,i==4?1.25:1,OV?L:i==0?0:i<4?cl((L-.1)*1.7):L,t,190);g.restore();
+  g.drawImage(DV,-AR/2,DY);
+  // ışığın duvara vurması
+  if(L>.12){g.globalCompositeOperation='lighter';isik(0,900,760,'255,170,80',.20*(L-.1));g.globalCompositeOperation='source-over'}
+  // zemin
+  const fz=g.createLinearGradient(0,BY,0,BY+900/z);fz.addColorStop(0,'#1a4a3e');fz.addColorStop(.12,'#0d2e27');fz.addColorStop(.6,'#04120f');g.fillStyle=fz;g.fillRect(-AR/2-1,BY,AR+2,1700/z);g.fillStyle='rgba(217,178,92,.5)';g.fillRect(-AR/2-1,BY,AR+2,4);
+  if(L>.08){g.save();g.globalCompositeOperation='lighter';g.translate(0,BY+12);g.scale(1,.32);isik(0,0,520,'255,180,84',.52*L);g.restore()}
+  icerik(i,t,zz);g.restore()}
+ g.restore()}
+function icerik(i,t,z){
+ if(OV){if(OV.ic)OV.ic(i);return}
+ if(i==0){const o=cl((T.P1+.35-t)/.3);const n=6,W=70,G=14,x0=-(n*W+(n-1)*G)/2;for(let k=0;k<n;k++){const p=.55+.45*Math.sin(t*3.2-k*.6);g.save();g.globalAlpha*=o*(.5+.5*p);g.fillStyle=GO;g.beginPath();g.roundRect(x0+k*(W+G),1230,W,10,5);g.fill();g.restore()}
+  txt('?',0,1095,250*(1+.03*Math.sin(t*3)),o*cl((t-T.Q)/.15),{col:GO});return}
+ if(i>=1&&i<=3){const[ad,nas,ky,nf]=KIM[i],a=GL[i]-.2,uz=cl((.8-z)/.35);const o=cl((t-a)/.3);
+  txt(ad,0,1010,lerp(88,118,uz),o*(1-.35*cl((t-DM[i])/.3)*(1-uz)),{ls:-2});
+  const o2=cl((t-a-.3)/.3)*(1-uz);txt('Kur’ân’da şöyle anılır:',0,1124,36,o2,{wt:600,col:SO,sh:8});txt(nas,0,1196,nf,o2,{f:'Lora',wt:600,col:GO});txt(ky,0,1276,34,o2,{wt:600,col:SO,sh:8});return}
+ if(i==4){const o=eo((t-T.ML-.15)/.6);if(o<=0)return;const im=document.getElementById('ad');g.save();g.globalAlpha*=o;const s=.62*(.9+.1*o);g.shadowColor='rgba(255,200,100,.9)';g.shadowBlur=50;g.drawImage(im,-450*s,1060-310*s,900*s,620*s);g.restore();txt('Hz. Meryem',0,1330,96,cl((t-T.ML-.35)/.35),{ls:-2})}
+}
+function basliklar(t){
+ {const o=w(t,-1,T.P1+.25,.1,.3);txt('Kur’ân’da adı geçen',540,290,92,o,{ls:-2});txt('tek bir kadın var.',540,398,92,o,{ls:-2});txt('Kim?',540,522,126*(.85+.15*back((t-T.Q)/.3)),w(t,T.Q-.05,T.P1+.25,.12),{col:GO,ls:-3})}
+ [[T.P1,T.P2],[T.P2,T.P3],[T.P3,T.X]].forEach(([a,b],i)=>{const o=w(t,a+.45,b+.15,.3,.25);duo([[['Hz. Havva','Hz. Âsiye','Belkıs'][i]+(['','',''][i])],[' mı?'.replace('mı',['mı','mi','mı'][i]),GO]],540,420,100,o*cl((DM[i+1]-.02-t)/.15),{ls:-2});txt('Adı geçmez.',540,420,104*(.86+.14*back((t-DM[i+1])/.28)),w(t,DM[i+1],b+.15,.1,.25),{col:KI,ls:-2})});
+ {const o=w(t,T.X+.45,T.M+.15,.35,.3);txt('Kur’ân onları anlatır,',540,372+rise(t,T.X+.45),80,o,{ls:-2});txt('ama adlarını vermez.',540,478+rise(t,T.X2),80,w(t,T.X2,T.M+.15),{col:GO,ls:-2})}
+ {const o=w(t,T.ML-.35,T.C+.1,.3);txt('O kadın',540,420,84,o,{wt:700,col:SO,ls:-1})}
+}
+// ---- 34 kandil: 6-7-8-7-6
+const KN=[];[6,7,8,7,6].forEach((n,r)=>{for(let i=0;i<n;i++)KN.push([540+(i-(n-1)/2)*124,808+r*134,r])});
+// soldan sağa yanma sırası; 23'ü "Meryem oğlu"
+const SIRA=KN.map((k,i)=>[Math.hypot(k[0]-540,k[1]-1076),i]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]),NO=[];SIRA.forEach((i,k)=>NO[i]=k);
+function otuzdort(t){const o=w(t,T.C+.1,T.S+.15,.5,.4);if(o<=0)return;g.save();g.globalAlpha=o;
+ KN.forEach(([x,y,r],i)=>{const a=T.C2+.15+NO[i]*.052,p=back((t-a+.25)/.4);if(p<=0)return;let L=eo((t-a)/.25);const on=NO[i]<23;const k=cl((t-T.C23-.1)/.4);L*=on?1:1-.86*k;const s=.72*Math.max(0,p)*(1+.16*Math.exp(-Math.pow((t-a-.1)/.1,2))+(on?.07*k:0));kandil(x,y,s,L,t,0)});g.restore();
+ const n=Math.round(cl((t-T.C2-.15)/(33*.052))*34),r=rise(t,T.C+.3);
+ txt('Adı Kur’ân’da',540,330+r,70,o,{wt:700,col:SO});duo([[String(n),GO],[' kez geçer']],540,472+r,138,o,{ls:-4});
+ const q=w(t,T.C23,T.S+.15,.35,.4);duo([['23’ünde',GO],[' oğlu onunla anılır:']],540,1520,52,q,{wt:700});txt('“Meryem oğlu…”',540,1604,62,q,{f:'Lora',wt:600})}
+// ---- sure levhası
+function sure(t){const o=w(t,T.S+.2,T.A0+.1,.4,.35);if(o<=0)return;const p=.94+.06*eo((t-T.S-.2)/.6);
+ txt('Bir sure de',540,420+rise(t,T.S+.2),76,o,{wt:700,col:SO});txt('onun adını taşır',540,520+rise(t,T.S+.3),84,o,{ls:-1});
+ g.save();g.globalAlpha=o;g.translate(540,960);g.scale(p,p);g.globalCompositeOperation='lighter';isik(0,0,640,'255,186,90',.34);g.globalCompositeOperation='source-over';
+ const H=(W,Hh)=>{g.beginPath();g.moveTo(-W/2,-Hh/2+60);g.quadraticCurveTo(-W/2+60,-Hh/2+60,-W/2+60,-Hh/2);g.lineTo(W/2-60,-Hh/2);g.quadraticCurveTo(W/2-60,-Hh/2+60,W/2,-Hh/2+60);g.lineTo(W/2,Hh/2-60);g.quadraticCurveTo(W/2-60,Hh/2-60,W/2-60,Hh/2);g.lineTo(-W/2+60,Hh/2);g.quadraticCurveTo(-W/2+60,Hh/2-60,-W/2,Hh/2-60);g.closePath()};
+ H(880,520);const q=g.createLinearGradient(0,-260,0,260);q.addColorStop(0,'#124436');q.addColorStop(1,'#0a2b23');g.fillStyle=q;g.fill();g.lineWidth=8;g.strokeStyle='#d9b25c';g.stroke();H(832,472);g.lineWidth=2.5;g.stroke();
+ const im=document.getElementById('ad'),s=.58;g.shadowColor='rgba(255,200,100,.7)';g.shadowBlur=36;g.drawImage(im,-450*s,-78-310*s,900*s,620*s);g.shadowColor='transparent';g.restore();
+ txt('Meryem suresi',540,1090,74,o,{col:GO,ls:-1});txt('19. sure  ·  98 ayet',540,1168,44,o,{wt:600,col:SO})}
+// ---- ayet
+const MEAL=__MEAL__;let SAT=null;
+function satirla(fs,mw){g.save();g.font=`600 ${fs}px Lora`;const out=[];let L=[],x=0;const sp=g.measureText(' ').width;MEAL.forEach((q,i)=>{const W=g.measureText(q).width;if(x+W>mw){out.push([L,x-sp]);L=[];x=0}L.push([q,x,i]);x+=W+sp});out.push([L,x-sp]);g.restore();return out}
+function ayet(t){const o=w(t,T.A0+.2,T.AE+.1,.45,.35);if(o<=0)return;
+ if(!SAT){let en=1e9;for(let mw=720;mw<=930;mw+=10){const q=satirla(62,mw),W=q.map(z=>z[1]),M=Math.max(...W),p=W.reduce((a,b)=>a+Math.pow((M-b)/M,2),0)+q.length*.03;if(p<en){en=p;SAT=q}}}
+ g.save();g.globalAlpha=o;g.globalCompositeOperation='lighter';isik(540,660,620,'255,186,90',.20);g.globalCompositeOperation='source-over';g.restore();
+ const im=document.getElementById('ay'),s=.66;g.save();g.globalAlpha=o*cl((t-T.A0-.25)/.6);g.shadowColor='rgba(255,200,100,.6)';g.shadowBlur=40;g.drawImage(im,540-750*s,600-210*s,1500*s,420*s);g.restore();
+ const ls=92,y0=1080-(SAT.length-1)*ls/2,n=MEAL.length,dur=T.AE-T.A0-2;
+ SAT.forEach(([L,W],r)=>L.forEach(([q,x,i])=>{const k=cl((t-(T.KEL?T.KEL[i]:T.A0+.8+i/n*dur))/.3);txt(q,540-W/2+x,y0+r*ls,62,o*(.26+.74*k),{f:'Lora',wt:600,al:'left',col:i==0||i==1?GO:CR,sh:8})}));
+ txt('Âl-i İmrân, 42',540,y0+SAT.length*ls+38,42,o*cl((t-T.A0-1)/.4),{wt:700,col:GO})}
+// ---- kapanış
+const DROP=new Path2D("M50 37 L59.23 20.01 A10.5 10.5 0 1 0 40.77 20.01Z");
+function kapanis(t){const a=T.KAP,o=cl((t-a)/.35);if(o<=0)return;
+ for(let i=0;i<8;i++){const p=back((t-a-.05-i*.06)/.45);if(p<=0)continue;g.save();g.globalAlpha=cl((t-a-i*.06)/.2);g.translate(540,640);g.scale(3.7,3.7);g.rotate(i*Math.PI/4);g.scale(p,p);g.translate(-50,-50);g.fillStyle=i?'#e7bd55':'#45b27c';g.fill(DROP);g.restore()}
+ g.save();g.globalAlpha=o;g.fillStyle='#e7bd55';g.beginPath();g.arc(540,640,26*back((t-a)/.4),0,TAU);g.fill();g.restore();
+ duo([['Ayet',CR],['Hatim','#45b27c']],540,900,112,cl((t-a-.35)/.4),{ls:-2});txt('Bir ayet de siz okuyun.',540,1040,66,cl((t-a-.65)/.4),{wt:700,ls:-1});
+ const p=cl((t-a-1.5)/.4);if(p>0){g.save();g.globalAlpha=p;g.fillStyle='#45b27c';g.beginPath();g.roundRect(290,1120,500,104,52);g.fill();g.restore();txt('ayethatim.com',540,1174,52,p,{col:'#06261a',sh:0})}
+ txt('Bilmeyenlerle paylaşın.',540,1330,44,cl((t-a-2.2)/.4),{wt:600,col:SO})}
+function toz(t){g.save();for(const d of DU){const y=(d.y-t*d.v+1920*4)%1920;g.globalAlpha=.10+.14*(1+Math.sin(t*1.1+d.p))/2;g.fillStyle='#ffe9ae';g.beginPath();g.arc(d.x+Math.sin(t*.4+d.p)*14,y,d.r,0,TAU);g.fill()}g.restore()}
+function perde(){const q=g.createLinearGradient(0,0,0,760);q.addColorStop(0,'rgba(4,16,20,.55)');q.addColorStop(.7,'rgba(4,16,20,.25)');q.addColorStop(1,'rgba(4,16,20,0)');g.fillStyle=q;g.fillRect(0,0,1080,760)}
+function draw(t){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(gok,0,0);revak(t);if(t<T.C+.4)perde();otuzdort(t);sure(t);ayet(t);g.save();g.translate(0,64);kapanis(t);g.restore();toz(t);basliklar(t);
+ const f=cl((T.END-t)/.35);if(f<1){g.save();g.globalAlpha=1-f;g.fillStyle='#04120f';g.fillRect(0,0,1080,1920);g.restore()}}
+function kapakCiz(k){g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.drawImage(gok,0,0);
+ if(k==0)OV={cam:[0,1],L:{0:1},dy:70,ic:i=>{if(i==0){txt('?',0,1130,470,1,{col:CR});}}};
+ if(k==1)OV={cam:[2,.375],L:{1:.75,2:.75,3:.75},dy:130,ic:i=>{if(i>0&&i<4)txt('?',0,1180,420,1,{col:GO})}};
+ if(k==2)OV={cam:[4,1],L:{4:1},dy:70,ic:i=>{if(i==4)for(let q=0;q<6;q++){g.fillStyle=CR;g.beginPath();g.roundRect(-252+q*86,1250,72,13,6);g.fill()}if(i==4)txt('34 kez',0,1100,150,1,{ls:-5})}};
+ revak(0);toz(3);perde();
+ if(k==0){txt('Kur’ân’da adı geçen',540,352,94,1,{ls:-2});txt('tek kadın kim?',540,496,142,1,{col:GO,ls:-5})}
+ if(k==1){txt('Kur’ân’da adı geçen tek kadın:',540,318,66,1,{wt:700,ls:-1});txt('Hz. Havva mı?',540,446,122,1,{ls:-4});txt('Hz. Âsiye mi?',540,584,122,1,{ls:-4});txt('Belkıs mı?',540,722,122,1,{ls:-4})}
+ if(k==2){txt('Kur’ân’da adı geçen',540,352,94,1,{ls:-2});txt('tek kadın',540,496,150,1,{col:GO,ls:-5})}
+ OV=null}
+window.kapak=k=>{kapakCiz(k);return cv.toDataURL('image/png').split(',')[1]};window.draw=draw;window.frame=t=>{draw(t);return cv.toDataURL('image/jpeg',.94).split(',')[1]};
+window.ready=Promise.all([document.fonts.load('800 50px Figtree'),document.fonts.load('600 50px Figtree'),document.fonts.load('600 50px Lora'),document.getElementById('ad').decode(),document.getElementById('ay').decode()]);
+</script></body></html>
